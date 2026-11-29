@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>抱抱能量手账 · 28天安全感小计划</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="base-style">
+    * { box-sizing: border-box; }
+    body {
+      line-height: 1.65;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --cute-peach: #e87a77;
+      --cute-blush: #f7cad0;
+      --cute-butter: #f6bd60;
+      --cute-mint: #73a297;
+      --cute-sky: #8ecae6;
+      --cute-ink: #3d2c28;
+      --cute-btn-bg: #f7b5b3;
+      --cute-btn-mint: #bce0d2;
+      --cute-btn-fg: #382723;
+    }
+    ::selection {
+      background: color-mix(in srgb, var(--cute-peach) 28%, transparent);
+      color: var(--foreground);
+    }
+    :focus-visible {
+      outline: 2px solid var(--cute-peach);
+      outline-offset: 2px;
+    }
+    .hidden { display: none; }
+    .journal-wrap { max-width: 980px; margin: 0 auto; }
+
+    /* Soft tonal surfaces - zero heavy card-in-card borders */
+    .surface-card {
+      background-color: var(--card);
+      box-shadow: 0 6px 24px -8px color-mix(in srgb, var(--foreground) 8%, transparent);
+    }
+    .surface-soft {
+      background-color: var(--content);
+    }
+    .tint-peach {
+      background-color: color-mix(in srgb, var(--cute-peach) 13%, var(--card));
+    }
+    .tint-butter {
+      background-color: color-mix(in srgb, var(--cute-butter) 16%, var(--card));
+    }
+    .tint-mint {
+      background-color: color-mix(in srgb, var(--cute-mint) 15%, var(--card));
+    }
+    .tint-sky {
+      background-color: color-mix(in srgb, var(--cute-sky) 15%, var(--card));
+    }
+    .btn-peach {
+      background-color: var(--cute-btn-bg);
+      color: var(--cute-btn-fg);
+    }
+    .btn-mint {
+      background-color: var(--cute-btn-mint);
+      color: var(--cute-btn-fg);
+    }
+
+    /* Mascot squish & gentle float */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes squishPop {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.1, 0.9); }
+      65% { transform: scale(0.95, 1.06); }
+      100% { transform: scale(1, 1); }
+    }
+    @keyframes stampDrop {
+      0% { transform: scale(1.45) rotate(-10deg); opacity: 0.4; }
+      70% { transform: scale(0.94) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes floatBurst {
+      0% { transform: translateY(0) scale(0.6); opacity: 1; }
+      100% { transform: translateY(-38px) scale(1.15); opacity: 0; }
+    }
+    .mascot-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+    .mascot-squish { animation: squishPop 0.42s cubic-bezier(0.16, 1, 0.3, 1); }
+    .stamp-anim { animation: stampDrop 0.38s cubic-bezier(0.16, 1, 0.3, 1); }
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* SOS breathing cloud */
+    .breath-cloud {
+      transition: transform 3.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .breath-inhale { transform: scale(1.22); }
+    .breath-hold { transform: scale(1.22); }
+    .breath-exhale { transform: scale(0.92); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-float, .mascot-squish, .stamp-anim, .burst-particle {
+        animation: none !important;
+      }
+      .breath-cloud { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app-root" class="journal-wrap px-4 py-6 sm:px-6 space-y-6">
+
+    <!-- Cozy Asymmetric Header (No 4-stat KPI grid, no pill badge above H1) -->
+    <header class="surface-card rounded-2xl overflow-hidden">
+      <div class="w-full h-3 overflow-hidden" style="background-color: color-mix(in srgb, var(--cute-blush) 45%, var(--card));" aria-hidden="true">
+        <svg viewBox="0 0 600 12" preserveAspectRatio="none" class="w-full h-3 block">
+          <path d="M0 0 H600 V4 Q585 12 570 4 Q555 12 540 4 Q525 12 510 4 Q495 12 480 4 Q465 12 450 4 Q435 12 420 4 Q405 12 390 4 Q375 12 360 4 Q345 12 330 4 Q315 12 300 4 Q285 12 270 4 Q255 12 240 4 Q225 12 210 4 Q195 12 180 4 Q165 12 150 4 Q135 12 120 4 Q105 12 90 4 Q75 12 60 4 Q45 12 30 4 Q15 12 0 4 Z" fill="var(--cute-btn-bg)"/>
+        </svg>
+      </div>
+      <div class="p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-xl">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            抱抱能量手账 · 28天安全感小计划
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            把过去还给时间，把此刻的偏爱和抱抱留给你。每天只需要 5 分钟，陪我们一起把眼泪变成踏实的底气。
+          </p>
+
+          <!-- Warm inline progress ribbon -->
+          <div class="pt-1 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span id="ribbon-summary" class="font-semibold text-[var(--foreground)]">已集齐 0 / 28 枚抱抱印章 · 建议今日：Day 1</span>
+              <span id="ribbon-mood" class="text-[var(--muted-foreground)]">平均安稳感：等待第一次记录</span>
+            </div>
+            <div class="w-full h-3 rounded-full surface-soft overflow-hidden p-0.5">
+              <div id="progress-bar" class="h-full rounded-full transition-all duration-500" style="width: 4%; background: linear-gradient(90deg, var(--cute-peach), var(--cute-butter));"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="switchTab('sos')" class="btn-peach inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer shadow-sm hover:opacity-90">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span>现在想哭？进抱抱急救屋</span>
+            </button>
+            <button type="button" onclick="cycleSkin()" id="skin-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-soft text-xs font-medium text-[var(--foreground)] hover:opacity-85 transition cursor-pointer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              <span id="skin-label">皮肤：自动</span>
+            </button>
+            <button type="button" onclick="toggleBackupDrawer()" id="backup-toggle-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-soft text-xs font-medium text-[var(--foreground)] hover:opacity-85 transition cursor-pointer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>保存 / 备份进度</span>
+            </button>
+          </div>
+          <div id="storage-status" class="text-xs text-[var(--muted-foreground)] pt-0.5"></div>
+        </div>
+
+        <!-- Interactive Kawaii Mascot Companion ("团团云和糯米熊") -->
+        <div class="shrink-0 flex flex-col items-center">
+          <button type="button" onclick="petMascot()" id="mascot-btn" aria-label="点一点抱抱小团子"
+            class="group relative tint-peach rounded-2xl p-4 w-full md:w-56 flex flex-col items-center text-center gap-2 cursor-pointer transition hover:scale-[1.02]">
+            <div id="hero-mascot-svg" class="mascot-float w-28 h-24 flex items-center justify-center"></div>
+            <div id="mascot-bubble" class="bg-[var(--card)] rounded-xl px-3 py-2 text-xs text-[var(--foreground)] shadow-sm leading-snug w-full">
+              点点我，今天也给你充个电！
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)]">摸摸头 · 领一句小安慰</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Collapsible Save & Restore Drawer -->
+    <section id="backup-drawer" class="hidden surface-card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-[var(--foreground)]">进度保存与防丢失备份</h2>
+          <p id="backup-drawer-desc" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <button type="button" onclick="toggleBackupDrawer()" class="text-xs text-[var(--link)] cursor-pointer">收起</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="tint-mint rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-bold text-[var(--foreground)]">方法 A · 下载“带当前印章”的新 HTML 文件（最稳）</div>
+          <p class="text-xs text-[var(--muted-foreground)]">把你盖好的印章、心情分和悄悄话直接写进一个新的 HTML 文件里，哪怕换手机或微信重开也不会丢。</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="downloadSelfContainedHTML()" class="btn-mint px-4 py-2 rounded-full text-xs font-bold cursor-pointer hover:opacity-90">
+              下载含印章的新 HTML
+            </button>
+            <button type="button" onclick="exportProgress()" class="px-3.5 py-2 rounded-full bg-[var(--card)] text-xs font-medium text-[var(--foreground)] cursor-pointer hover:opacity-85">
+              复制文字总结
+            </button>
+          </div>
+        </div>
+        <div class="tint-butter rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-bold text-[var(--foreground)]">方法 B · 一键复制 / 粘贴恢复码（微信里超好用）</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copyRestoreCode()" class="btn-peach px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-90">
+              复制恢复码
+            </button>
+            <button type="button" onclick="importRestoreCode()" class="px-3.5 py-1.5 rounded-full bg-[var(--card)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-85">
+              粘贴后点此恢复
+            </button>
+          </div>
+          <input id="restore-input" type="text" placeholder="如果换了新窗口，把之前复制的 HUG1:... 恢复码贴在这里再点恢复"
+            class="w-full rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Stationery Tab Bar (Uniform custom vector icons, zero emojis) -->
+    <nav class="flex flex-wrap gap-2" aria-label="手账功能分页">
+      <button type="button" data-tab="plan" onclick="switchTab('plan')" class="tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>今日手账</span>
+      </button>
+      <button type="button" data-tab="sos" onclick="switchTab('sos')" class="tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        <span>软绵急救屋</span>
+      </button>
+      <button type="button" data-tab="choices" onclick="switchTab('choices')" class="tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        <span>你们的选择</span>
+      </button>
+      <button type="button" data-tab="partner" onclick="switchTab('partner')" class="tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>发给她的消息</span>
+      </button>
+      <button type="button" data-tab="review" onclick="switchTab('review')" class="tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        <span>心情晴雨表</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 28-DAY STICKER JOURNAL (Asymmetric 2-Zone Layout) -->
+    <section id="panel-plan" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left Rail: 4 Phases + 28 Sticker Grid -->
+      <aside class="lg:col-span-5 surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[var(--foreground)]">28天抱抱印章墙</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">一天天慢慢走，盖章就有小贴纸</p>
+          </div>
+          <button type="button" id="toggle-view-btn" onclick="toggleWeekOverview()" class="px-3 py-1.5 rounded-full surface-soft text-xs font-medium text-[var(--foreground)] hover:opacity-85 transition cursor-pointer">
+            本周一览
+          </button>
+        </div>
+
+        <!-- 4 Phase Pills -->
+        <div id="phase-cards" class="grid grid-cols-2 gap-2"></div>
+
+        <!-- Optional Week Overview -->
+        <div id="week-overview-container" class="hidden surface-soft rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="week-overview-title" class="text-xs font-bold">本周7天</span>
+            <button type="button" onclick="toggleWeekOverview()" class="text-xs text-[var(--link)] cursor-pointer">收起</button>
+          </div>
+          <div id="week-overview-list" class="space-y-1.5"></div>
+        </div>
+
+        <!-- 28-day Sticker Grid -->
+        <div id="day-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <div class="surface-soft rounded-xl px-3 py-2 text-xs text-[var(--muted-foreground)]">
+          <span id="phase-desc-tip"></span>
+        </div>
+      </aside>
+
+      <!-- Right Main Stage: Today's Cozy Letter Card -->
+      <div id="day-detail-card" class="lg:col-span-7 surface-card rounded-2xl overflow-hidden">
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- Day Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                <span id="detail-day-badge" class="px-2.5 py-0.5 rounded-full tint-peach font-bold text-[var(--foreground)]">Day 1 / 28</span>
+                <span id="detail-phase-label">第1周 · 情绪止血</span>
+              </div>
+              <h2 id="detail-title" class="text-lg font-bold text-[var(--foreground)]"></h2>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="selectDay(Math.max(1, state.selectedDay - 1))" class="px-3 py-1.5 rounded-full surface-soft text-xs font-medium text-[var(--foreground)] hover:opacity-85 transition cursor-pointer">上一天</button>
+              <button type="button" onclick="selectDay(Math.min(28, state.selectedDay + 1))" class="px-3 py-1.5 rounded-full surface-soft text-xs font-medium text-[var(--foreground)] hover:opacity-85 transition cursor-pointer">下一天</button>
+            </div>
+          </div>
+
+          <!-- Warm Mindset Whisper -->
+          <div class="tint-butter rounded-2xl p-4 space-y-1">
+            <div class="text-xs font-bold text-[var(--foreground)]">今日清醒小纸条</div>
+            <p id="detail-anchor" class="text-sm text-[var(--foreground)]"></p>
+          </div>
+
+          <!-- Two Gentle Character Tasks -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="tint-sky rounded-2xl p-4 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--card)] inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cute-ink)" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="12" cy="14" r="7" fill="#fff"/></svg>
+                </span>
+                <span class="text-xs font-bold text-[var(--foreground)]">给他的小步练习（5分钟）</span>
+              </div>
+              <p id="detail-him" class="text-sm text-[var(--foreground)]"></p>
+            </div>
+            <div class="tint-peach rounded-2xl p-4 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--card)] inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cute-peach)" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z" fill="var(--cute-blush)"/></svg>
+                </span>
+                <span class="text-xs font-bold text-[var(--foreground)]">给你的温柔守护边界</span>
+              </div>
+              <p id="detail-her" class="text-sm text-[var(--foreground)]"></p>
+            </div>
+          </div>
+
+          <!-- Daily Mood & Stamp Check-in -->
+          <div class="surface-soft rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--foreground)]">今天心里感觉怎么样？</span>
+              <span id="detail-status-pill" class="text-xs font-semibold text-[var(--muted-foreground)]">等待盖章</span>
+            </div>
+
+            <!-- 5 Cute SVG Face Mood Buttons -->
+            <div class="flex flex-wrap gap-2" id="mood-selector"></div>
+
+            <div class="space-y-1.5">
+              <label for="day-note" id="detail-prompt" class="block text-xs font-medium text-[var(--foreground)]"></label>
+              <textarea id="day-note" rows="3" placeholder="写给今天的一句悄悄话（只保存在你自己的浏览器里，不会被任何人看到）……"
+                class="w-full rounded-2xl bg-[var(--card)] border border-[var(--border)] px-3.5 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)]"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-[var(--muted-foreground)]">哪怕今天没忍住掉眼泪，只要试了一小步就算成功哦</span>
+              <button type="button" id="checkin-btn" onclick="toggleCurrentDayDone(event)" class="btn-peach px-5 py-2.5 rounded-full text-xs font-bold transition cursor-pointer shadow-sm hover:opacity-90">
+                盖上今日抱抱印章
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SOS COZY COMFORT ROOM -->
+    <section id="panel-sos" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Cute Cloud Breathing Buddy -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold">90秒小云朵呼吸引导</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">眼泪突然涌上来时，先别急着打字或提问。跟着小云朵一起呼吸 90 秒，强烈情绪的生理峰值就会慢慢退潮。</p>
+          </div>
+
+          <div class="tint-sky rounded-2xl py-6 px-4 flex flex-col items-center justify-center space-y-4">
+            <div id="breath-cloud-box" class="breath-cloud flex flex-col items-center justify-center">
+              <svg width="136" height="96" viewBox="0 0 136 96" aria-hidden="true">
+                <path d="M36 78h66a22 22 0 0 0 4-43.6A28 28 0 0 0 53 26a23 23 0 0 0-29 22.4A18 18 0 0 0 36 78Z" fill="#ffffff" stroke="var(--cute-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+                <circle cx="48" cy="56" r="5" fill="var(--cute-blush)"/>
+                <circle cx="88" cy="56" r="5" fill="var(--cute-blush)"/>
+                <path id="cloud-eye-l" d="M52 47c2-3 5-3 7 0" fill="none" stroke="var(--cute-ink)" stroke-width="2.4" stroke-linecap="round"/>
+                <path id="cloud-eye-r" d="M77 47c2-3 5-3 7 0" fill="none" stroke="var(--cute-ink)" stroke-width="2.4" stroke-linecap="round"/>
+                <path id="cloud-mouth" d="M64 53c2 2.5 6 2.5 8 0" fill="none" stroke="var(--cute-ink)" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="text-center space-y-0.5">
+              <div id="breath-cue" class="text-sm font-bold text-[var(--foreground)]">准备好了就点下面</div>
+              <div id="breath-sec" class="text-xs tabular-nums text-[var(--muted-foreground)]">90 秒</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="breath-start-btn" onclick="toggleBreathTimer()" class="btn-mint px-4 py-2 rounded-full text-xs font-bold cursor-pointer hover:opacity-90">
+                陪我呼吸 90 秒
+              </button>
+              <button type="button" onclick="resetBreathTimer()" class="px-3.5 py-2 rounded-full bg-[var(--card)] text-xs font-medium text-[var(--foreground)] cursor-pointer">
+                重置
+              </button>
+            </div>
+          </div>
+
+          <div class="surface-soft rounded-xl p-3.5 text-xs text-[var(--muted-foreground)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">小动作配合效果翻倍：</div>
+            <div>把肩膀往下沉，双脚踩实地面；去喝几口温水或用微凉的水冲冲手腕。</div>
+          </div>
+        </div>
+
+        <!-- 20-Min Buffer & Safe Ask -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold">20分钟“先等一等”小沙漏</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">很想追问细节或翻手机时点一下：不是不准问，只是请先借 20 分钟给大脑降温。</p>
+          </div>
+
+          <div class="tint-butter rounded-2xl p-5 text-center space-y-3">
+            <div id="delay-clock" class="text-3xl font-bold tabular-nums tracking-wider text-[var(--foreground)]">20:00</div>
+            <div id="delay-tip" class="text-xs text-[var(--foreground)]">大多数追问冲动，会在15分钟后自然下降一半以上</div>
+            <div class="flex justify-center gap-2 pt-1">
+              <button type="button" id="delay-btn" onclick="toggleDelayTimer()" class="btn-peach px-4 py-2 rounded-full text-xs font-bold cursor-pointer hover:opacity-90">
+                开始 20 分钟缓冲
+              </button>
+              <button type="button" onclick="resetDelayTimer()" class="px-3.5 py-2 rounded-full bg-[var(--card)] text-xs font-medium text-[var(--foreground)] cursor-pointer">
+                重置
+              </button>
+            </div>
+          </div>
+
+          <div class="tint-mint rounded-2xl p-4 space-y-2.5">
+            <div class="text-xs font-bold text-[var(--foreground)]">不问过去，改用这句直接向她讨抱抱：</div>
+            <p id="safe-ask-text" class="text-sm text-[var(--foreground)] bg-[var(--card)] rounded-xl p-3">
+              “我现在又有点没安全感了，脑子开始乱想。我知道这不是你的错，我现在不想追问任何事，只是很想要一个抱抱，或者听你说一句‘你现在选的是我’。”
+            </p>
+            <button type="button" onclick="copyTextById('safe-ask-text')" class="px-3.5 py-1.5 rounded-full bg-[var(--card)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-85 transition">
+              复制给女朋友
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Trigger De-escalator -->
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold">此刻卡在哪个坏念头里？点一下帮你拆掉它</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">选一个最像你现在脑海里在循环的声音：</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="sos-scenario-btns"></div>
+        <div id="sos-scenario-box" class="surface-soft rounded-2xl p-4 sm:p-5 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHOICES & PACT -->
+    <section id="panel-choices" class="tab-panel hidden space-y-5">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold">除了硬忍着，还有哪些选择能让你们变好？</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">点击卡片就能标记你们准备一起试的组合方案：</p>
+        </div>
+        <div id="choices-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold">生成你们的“安全感小约定”</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">勾选双方都舒服、做得到的条款，发在聊天框里置顶吧：</p>
+        </div>
+        <div id="pact-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div class="tint-butter rounded-2xl p-4 space-y-3">
+          <pre id="pact-preview" class="whitespace-pre-wrap text-sm text-[var(--foreground)] font-sans leading-relaxed"></pre>
+          <button type="button" onclick="copyTextById('pact-preview')" class="btn-peach px-4 py-2 rounded-full text-xs font-bold cursor-pointer hover:opacity-90">
+            复制这份小约定
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: REBOUND MESSAGES TO SEND HER -->
+    <section id="panel-partner" class="tab-panel hidden space-y-5">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold">情绪反扑想发消息给她？直接挑一句复制吧</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">情绪上头时硬憋着或发成指责都很伤人。把心里最真实、不带攻击的需要直接发给她，让她能稳稳接住你。</p>
+        </div>
+
+        <!-- Customizable pet name & safe word -->
+        <div class="tint-butter rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="space-y-1 text-xs font-semibold text-[var(--foreground)]">
+            <span>我对她的称呼（自动填入下方消息）</span>
+            <input id="pet-name-input" type="text" maxlength="16" placeholder="比如：宝宝 / 昵称"
+              class="w-full rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-sm font-normal text-[var(--foreground)]" />
+          </label>
+          <label class="space-y-1 text-xs font-semibold text-[var(--foreground)]">
+            <span>我们的抱抱暗号</span>
+            <input id="safe-word-input" type="text" maxlength="24" placeholder="比如：我想充个电"
+              class="w-full rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-sm font-normal text-[var(--foreground)]" />
+          </label>
+        </div>
+
+        <div id="rebound-messages-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Quiet collapsible companion note -->
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">伴侣配合备忘（给一起读这本手账的你们）</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">如果女朋友想知道收到上面这些消息怎么接最稳，点右边展开即可</p>
+          </div>
+          <button type="button" id="partner-tips-btn" onclick="togglePartnerTips()" class="px-3.5 py-1.5 rounded-full surface-soft text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-85 transition">
+            展开查看
+          </button>
+        </div>
+        <div id="partner-tips-body" class="hidden space-y-5 pt-2">
+          <div id="dos-donts-list" class="space-y-3"></div>
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold">她可以用来回应你的温暖句子</h4>
+            <div id="her-scripts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MOOD CHART & PROFESSIONAL CHECK -->
+    <section id="panel-review" class="tab-panel hidden space-y-5">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">28天心情晴雨曲线</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">好转从来不是一条笔直的线，哪怕中间掉下来一天，只要整体在往暖处走就很棒了。</p>
+          </div>
+          <button type="button" onclick="resetAllProgress()" class="px-3 py-1.5 rounded-full surface-soft text-xs text-[var(--error)] cursor-pointer">
+            清空重来
+          </button>
+        </div>
+        <div class="surface-soft rounded-2xl p-4 overflow-x-auto">
+          <div id="mood-chart-container" class="w-full min-w-[500px]"></div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold">小情绪体检：什么时候建议请专业咨询师帮忙？</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">诚实勾选最近两周反复出现的情况：</p>
+        </div>
+        <div id="assessment-list" class="space-y-2"></div>
+        <div id="assessment-result" class="rounded-2xl p-4 text-sm"></div>
+      </div>
+    </section>
+
+    <div id="toast" class="fixed bottom-4 right-4 hidden px-4 py-2.5 rounded-full text-xs font-semibold shadow-lg z-50" style="background-color: var(--cute-ink); color: #ffffff;"></div>
+  </div>
+
+<script id="embedded-state">window.__SAVED_STATE__=null;</script>
+<script id="main-app-script">
+var PRISTINE_APP_HTML = document.getElementById('app-root').outerHTML;
+// Skin system: 'auto' respects Jetski host tokens when present; standalone defaults to warm peach-cream.
+var SKIN_PRESETS = {
+  peach: {
+    '--background': '#fff9f5',
+    '--content': '#fdf1ea',
+    '--card': '#ffffff',
+    '--card-border': '#f3e1d6',
+    '--border': '#ead2c3',
+    '--foreground': '#423632',
+    '--muted-foreground': '#7b6b64',
+    '--placeholder': '#b4a29a',
+    '--primary': '#e07a5f',
+    '--primary-foreground': '#ffffff',
+    '--secondary': '#fae8de',
+    '--secondary-foreground': '#423632',
+    '--accent': '#f28482',
+    '--link': '#c85a48',
+    '--success': '#4f8a75',
+    '--warning': '#b96d1b',
+    '--error': '#c44545',
+    '--chart-1': '#e07a5f',
+    '--cute-peach': '#e87a77',
+    '--cute-blush': '#f7cad0',
+    '--cute-butter': '#f6bd60',
+    '--cute-mint': '#73a297',
+    '--cute-sky': '#8ecae6',
+    '--cute-ink': '#3d2c28',
+    '--cute-btn-bg': '#f7b5b3',
+    '--cute-btn-mint': '#bce0d2',
+    '--cute-btn-fg': '#382723'
+  },
+  mint: {
+    '--background': '#f6fbf8',
+    '--content': '#eaf4ef',
+    '--card': '#ffffff',
+    '--card-border': '#d7eae1',
+    '--border': '#c2dfd1',
+    '--foreground': '#2d3b36',
+    '--muted-foreground': '#5e736b',
+    '--placeholder': '#99ada4',
+    '--primary': '#5c8d7d',
+    '--primary-foreground': '#ffffff',
+    '--secondary': '#e1f0e8',
+    '--secondary-foreground': '#2d3b36',
+    '--accent': '#6ea896',
+    '--link': '#447566',
+    '--success': '#3e8466',
+    '--warning': '#b36b1e',
+    '--error': '#c24d4d',
+    '--chart-1': '#5c8d7d',
+    '--cute-peach': '#6ea393',
+    '--cute-blush': '#cde8dc',
+    '--cute-butter': '#f2cc8f',
+    '--cute-mint': '#689c8a',
+    '--cute-sky': '#8ecae6',
+    '--cute-ink': '#263832',
+    '--cute-btn-bg': '#bce0d2',
+    '--cute-btn-mint': '#f6d8a8',
+    '--cute-btn-fg': '#22332d'
+  }
+};
+
+var hasHostTokens = false;
+try {
+  hasHostTokens = !!getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim();
+} catch (e) {}
+
+function applySkin(skinName) {
+  var s = document.body.style;
+  var labelEl = document.getElementById('skin-label');
+  var effective = skinName;
+  if (skinName === 'auto' && !hasHostTokens) effective = 'peach';
+
+  if (effective === 'auto') {
+    Object.keys(SKIN_PRESETS.peach).forEach(function (k) { s.removeProperty(k); });
+    s.backgroundColor = '';
+    s.color = '';
+    if (labelEl) labelEl.textContent = '皮肤：跟随主题';
+    return;
+  }
+  var preset = SKIN_PRESETS[effective] || SKIN_PRESETS.peach;
+  Object.keys(preset).forEach(function (k) { s.setProperty(k, preset[k]); });
+  s.backgroundColor = preset['--background'];
+  s.color = preset['--foreground'];
+  if (labelEl) {
+    labelEl.textContent = effective === 'peach' ? '皮肤：蜜桃奶油' : '皮肤：薄荷云朵';
+  }
+}
+
+var PHASES = [
+  { id: 1, title: '第1周 · 情绪止血', range: 'D1–7', desc: '停掉追问细节，约定安全暗号，用90秒呼吸接住眼泪' },
+  { id: 2, title: '第2周 · 拆解比较心', range: 'D8–14', desc: '给恐吓念头贴标签，练习延迟20分钟，找回自身价值感' },
+  { id: 3, title: '第3周 · 专属现在', range: 'D15–21', desc: '创造共同第一次，攒具体夸奖存折，种下可预期的小计划' },
+  { id: 4, title: '第4周 · 巩固边界', range: 'D22–28', desc: '接纳偶尔小反复，确认平等公约，把安全感带进日常' }
+];
+
+var DAYS = [
+  { day: 1, phase: 1, title: '停战协议——把“过去”放回档案馆', anchor: '过去的感情是已经合上的旧书；今天反复去翻它，只是在用旧影子刺伤现在的自己。', him: '和她约定从今天起“不再追问前任细节”。问题冒出来时先写进手机备忘录封存，不立刻问出口。', her: '温柔而坚定地告诉他：“我心疼你的不安，但为了不再让你脑补受伤，以后过去的细节我不再回答。”', prompt: '今天有没有忍住一个差点脱口而出的追问？当时心里什么感觉？' },
+  { day: 2, phase: 1, title: '学会“抱抱暗号”——用求抱代替质问', anchor: '我真正想要的不是前任的故事，而是确认“此刻我是被爱、被稳稳选中的”。', him: '共同定一个专属求抱暗号（比如“我想充个电”）。不安时只发暗号，不发反问句或阴阳句。', her: '收到暗号后，先给1分钟安静的拥抱或一句确定性的话（“我现在就在这里，我选的是你”），先不讲道理。', prompt: '你们今天约定的“安全暗号”是什么？' },
+  { day: 3, phase: 1, title: '90秒情绪冲浪——眼泪来了也不慌', anchor: '生理学上，单次强烈情绪的峰值通常只有约90秒；不往火里添柴，它就会自己退潮。', him: '下次想哭或胸口发紧时，点开“软绵急救屋”跟着小云朵呼吸90秒，只观察身体反应，不骂自己。', her: '他哭泣时允许情绪流淌10分钟，递纸巾、拍拍背，等呼吸平稳后倒一杯温水陪他坐会儿。', prompt: '情绪涌上来时，你身体哪个部位最先紧绷（胸口、喉咙还是眼眶）？' },
+  { day: 4, phase: 1, title: '画一张“情绪小地雷地图”', anchor: '让我难受的往往不是眼前真实发生的坏事，而是某个词、地点或深夜孤独按下了警报。', him: '回顾最近3次难受前的诱因（如睡前发呆、刷到某类帖子、看到某个地名），客观记下来。', her: '记住他最容易脆弱的1~2个时段（如熬夜太累时），在这些高风险时段尽量多一点睡前陪伴。', prompt: '最容易让你突然感到没安全感的3个触发场景是什么？' },
+  { day: 5, phase: 1, title: '设立23点“防胡思乱想宵禁”', anchor: '深夜大脑前额叶累了，恐惧会被放大三倍；晚上的难过，留给明天的太阳判断。', him: '约定23点后脑子开始乱想，就把念头写下来“明天白天再看”，不在凌晨流着眼泪长谈拉扯。', her: '睡前放下手机，一起做个10分钟固定小仪式（晚安抱抱、听舒缓白噪音或轻声聊点轻松日常）。', prompt: '今晚实行“睡前不谈沉重话题”后，入睡前脑袋安静了多少？' },
+  { day: 6, phase: 1, title: '把“不安小怪兽”从她身上剥离', anchor: '她曾有过往不是她的错，我感到害怕也不是我脆弱；我们是一起对付“不安怪兽”的队友。', him: '心里默念或写下：“我有权感到害怕，但这不等于她做了对不起我的事。”把指责的刺收回来。', her: '请不要因为他的眼泪而对正常过往产生负罪感，温和稳住立场：“我对现在的感情专一且坦荡。”', prompt: '把不安看作“共同面对的小怪兽”，而不是“她的错”时，心里的火气是不是小了很多？' },
+  { day: 7, phase: 1, title: '第1周小结——看见每一次稳住的微光', anchor: '好转不是一瞬间再也不哭，而是每次情绪翻涌时，我都比上周多了一点温柔的刹车。', him: '翻看前6天记录，找出哪怕一件“少问了一句”“早点睡了”或“改用暗号求抱”的小胜利。', her: '真诚地夸夸他这一周的努力（“我有看到你在很努力照顾自己的情绪，谢谢你为了我们做练习”）。', prompt: '第一周里，最值得给自己鼓掌的一个小瞬间是什么？' },
+
+  { day: 8, phase: 2, title: '给念头贴标签——“想法 ≠ 事实”', anchor: '“她一定觉得别人更好”只是一句恐惧编写的台词，不是客观发生的真相。', him: '每当冒出贬低自己的念头，在前面加上前缀：“我注意到我的大脑又在播放一条恐吓弹窗：……”', her: '当他分享自卑念头时，先抱住他确认感受，再给一个“当下的真实小证据”，但不陷入辩论。', prompt: '今天抓到了哪句大脑最爱循环播放的“恐吓台词”？' },
+  { day: 9, phase: 2, title: '练习20分钟“延迟提问小沙漏”', anchor: '我不需要在焦虑最高点立刻索取答案；撑过20分钟，很多恐慌会自己散开。', him: '很想追问或翻记录时，按下急救屋里的“20分钟缓冲”，先去洗把脸、散步或喝口水。', her: '不主动喂养“比对类”细节；当他自己熬过这20分钟时，事后给他一个大大的肯定拥抱。', prompt: '等完20分钟后，刚才非问不可的问题，紧迫感是不是掉了一大半？' },
+  { day: 10, phase: 2, title: '做“现在的唯一”，而不是“历史的第一”', anchor: '真正珍贵的不是从未爱过人，而是见过人海、懂得珍惜之后，坚定地牵住你的手。', him: '写下现在的她身上3个让你觉得温柔成熟的地方——正是过往的成长，让她现在更会心疼你。', her: '告诉他一个“只有和你在一起时才体会到的美好感受”，让他知道这段感情的不可替代。', prompt: '现在的她身上，哪3个地方让你觉得特别值得珍惜？' },
+  { day: 11, phase: 2, title: '重启你的“关系外闪光点”', anchor: '我之所以值得被爱，是因为我本身就是一个有温度、有光芒的人，而不只是“谁的男朋友”。', him: '列出3个与恋爱无关的个人优点或热爱（靠谱、专业能力、爱好、幽默感），今天花30分钟投入其中。', her: '鼓励他有自己的朋友局、运动和独处时间，告诉他“很喜欢看到你闪闪发光的样子”。', prompt: '如果不算“男朋友”这个身份，你自己最欣赏自己的3个点是什么？' },
+  { day: 12, phase: 2, title: '关掉脑内电影——5-4-3-2-1 感官着陆', anchor: '大脑想象出来的画面再逼真也只是投影；眼前能触碰到的体温才是真的。', him: '脑补画面一出现，立刻大声说出周围看到的5样东西、听到的4种声音、摸到的3种触感。', her: '发现他眼神发呆、快要掉进内耗里时，轻轻握住他的手，带他回到眼前这一秒。', prompt: '用5-4-3-2-1把注意力拉回现实后，脑袋有没有稍微松一口气？' },
+  { day: 13, phase: 2, title: '抱一抱表面之下真正的恐惧', anchor: '嘴上说介意过去，心里真正怕的往往是“我怕自己不够好，有一天会被换掉”。', him: '诚实写完这句话：“我介意她的过去，其实是因为我真正害怕的是________。”', her: '如果他说出这份深层脆弱，请你看着他的眼睛，给一句聚焦于“你本人和我们未来”的定心丸。', prompt: '剥开委屈和对比，最底层那句让你害怕的话是什么？' },
+  { day: 14, phase: 2, title: '第2周小结——松开紧握过去的手', anchor: '这两周我开始看见，眼泪里藏着的不是责怪，而是我太想被稳稳地爱着。', him: '挑出一句这两周最能安抚自己的清醒金句，设为手机备忘录置顶。', her: '轻松自然地说一个你这两周观察到的好变化，不带说教，只表达陪伴感。', prompt: '这周最想置顶送给自己的一句定心话是什么？' },
+
+  { day: 15, phase: 3, title: '解锁“全宇宙第一次”的共同小事', anchor: '旧故事停在原地不再增长，而我们可以一起写无数页别人从未去过的新回忆。', him: '今天由你提议一件“我们俩都没试过的新鲜事”（新散步路线、做新菜、拼小积木、看新类型电影）。', her: '热情响应这个新提议，认真拍照或记住一个只有你们懂的可爱细节。', prompt: '今天一起解锁了什么只属于你们的“新第一次”？' },
+  { day: 16, phase: 3, title: '开一本“被爱小存折”', anchor: '不安全感最怕具体可见的小事；把每次被偏爱存起来，记忆才不会只记住刺痛。', him: '写下她最近对你好的3个具体小瞬间（哪怕只是给你留了好吃的、回消息很认真）。', her: '今天找个自然时刻对他说一句具体夸赞（不是“你很好”，而是“你刚才……的样子好让人安心”）。', prompt: '今天存进“被爱存折”的3个具体瞬间是什么？' },
+  { day: 17, phase: 3, title: '练习软软地直接要抱抱', anchor: '表达需要不可耻，用“我想要抱抱”代替“你为什么曾经那样”，爱才能流过来。', him: '今天遇到小低落时，试着用“我有点……+ 我需要……”句式直接开口要安抚，不冷战也不试探。', her: '当他用不带攻击性的方式软软求助时，给出比平时更温暖的回应，鼓励这种好表达。', prompt: '今天试着直接说出需要而不是试探时，她的反应让你觉得如何？' },
+  { day: 18, phase: 3, title: '带着“新装备”做一次实战演练', anchor: '出现情绪波动不代表白费，只是一次带着小工具的实战闯关。', him: '如果今天有小触发，依次走完：贴标签 -> 90秒小云朵呼吸 -> 20分钟沙漏 -> 再决定用不用暗号。', her: '稳住接住情绪但绝不开启“翻旧账辩论”；平复后自然切换回日常，不翻提“你刚才又哭了”。', prompt: '面对今天的小波动，哪个工具最好用？' },
+  { day: 19, phase: 3, title: '把重心从“她”温柔收回到“自己”', anchor: '全副心思盯在别人身上会越盯越慌；把自己照顾得红润精神时，底气自然就长回来了。', him: '今天留出1小时高质量属于自己的时间：运动出汗、晒太阳、理个发或认真完成一件小事。', her: '尊重并支持他的个人充电时间，事后夸夸他精神饱满的状态。', prompt: '做完让自己元气满满的小事后，自信心回升了几分？' },
+  { day: 20, phase: 3, title: '一起种一颗“未来小愿望”', anchor: '当眼神开始望向共同的明天，身后的影子自然会变短变淡。', him: '一起敲定未来1~3个月内一件具体可期待的小约定（周末短途游、共同学个东西或过个小纪念日）。', her: '认真听取他的想法并放进日程表，让他切实感受到“我的未来计划里有你”。', prompt: '你们一起种下的下一个可期待的小约定是什么？' },
+  { day: 21, phase: 3, title: '第3周小结——当下的甜味盖过过去的影子', anchor: '令人安心的不是空白的履历，而是此时此刻有人正实打实地把时间和温柔交给你。', him: '对比Day 1和今天：想哭的次数、单次难受时长有没有变短？把进步写下来给自己看。', her: '找个傍晚一起吃顿喜欢的小馆子或散步，不聊焦虑和计划，只享受轻轻松松的约会。', prompt: '相比第一天，你觉得自己现在最明显变稳的地方在哪里？' },
+
+  { day: 22, phase: 4, title: '准备一张“倒春寒防滑卡”', anchor: '疗愈从来不是一路直线；偶尔难受一天，不代表前21天白走啦。', him: '给自己写一句防滑提醒：“如果下个月某天又突然想哭，不准讨厌自己，重新用回第1周小工具就好。”', her: '理解偶发反复是大脑的惯性余震，保持稳定柔和，不急躁也不打破边界。', prompt: '如果以后某天偶尔反复，最想提前提醒自己的一句话是什么？' },
+  { day: 23, phase: 4, title: '盖章确认“安全感小约定”', anchor: '长久的爱既有柔软的抱抱，也有保护两个人都不会累垮的清晰边界。', him: '去“你们的选择”页一起勾选并保存3条边界公约（不翻旧账、不查隐私、激动先暂停）。', her: '诚实地确认你自己舒服的底线，让关系建立在两个成年人互相尊重的踏实上。', prompt: '你们共同盖章确认的3条小约定是什么？' },
+  { day: 24, phase: 4, title: '试一次“自己给自己撑伞”', anchor: '被她抱住很幸福，但我自己也有力量在起风时先稳住心神。', him: '今天如果遇到小不安，先自己用呼吸、散步或写字稳住，好了再开心地对她说：“我刚才自己稳住啦！”', her: '由衷地为他的自我安抚鼓掌，相信他有独立照顾好心情的能力。', prompt: '第一次自己成功稳住情绪后，想怎么夸夸自己？' },
+  { day: 25, phase: 4, title: '用新笔触重写“我们的故事”', anchor: '我不是走在前任身后的“后来者”，而是她穿过人海后最终停靠的“目的地”。', him: '用3句话重新写下你们的相遇与现在，去掉所有“比较”，只写你们的默契和偏爱。', her: '也用一两句话告诉他，你在这段感情里最珍视的当下瞬间。', prompt: '用一句话重新定义你们现在的这段关系：' },
+  { day: 26, phase: 4, title: '做一次“需不需要专业外援”的温和体检', anchor: '找心理咨询师不是软弱或关系坏了，而是请一位专业教练陪我们少流眼泪。', him: '去“心情晴雨表”页对照自查清单坦诚勾选一次，看看目前的自我调节是否已经够用。', her: '如果强迫闪回或崩溃依然频繁，温柔鼓励并支持预约CBT或伴侣咨询，不用一个人硬扛。', prompt: '客观看看，28天练习目前帮到了几成？还需要额外专业支持吗？' },
+  { day: 27, phase: 4, title: '写给彼此的小小感谢纸条', anchor: '谢谢你接住过我没长大的脆弱，也谢谢我自己没有放弃把爱变得更温柔。', him: '给她发一条短消息或手写小纸条，谢谢这四周她的耐心以及守住边界的清醒陪伴。', her: '也给他写几句真诚肯定，谢谢他愿意为了你们的幸福直面内心的阴影。', prompt: '这一天，最想对对方说的一句谢谢是什么？' },
+  { day: 28, phase: 4, title: '28天手账毕业——把安全感带进往后的日常', anchor: '过去不会凭空消失，但它再也不能决定我的眼泪，也再也不能偷走我们的快乐。', him: '去“心情晴雨表”看看28天曲线，选出最顺手的2个小习惯（如暗号、睡前宵禁）一直留下来。', her: '庆祝你们一起走完28天！往后把日子还给好好吃饭、好好牵手的平凡快乐吧。', prompt: '28天走完了，最想长期留下的1个好习惯是什么？' }
+];
+
+var SOS_SCENARIOS = [
+  {
+    id: 'flashback',
+    label: '脑海不断放电影/闪回过去',
+    cause: '这是大脑的“强迫画面弹窗”，越用力想抹掉，大脑反而越以为“这事很重要”并继续循环。',
+    doNow: '1. 别跟画面辩论，告诉自己：“大脑又在放假电影了，谢谢提醒，但我现在在现实里。”\n2. 立刻用“5-4-3-2-1”说出眼前5件物品的颜色和名字。\n3. 站起来换个房间、洗把脸或做15个深蹲，用身体动作切掉画面。',
+    dontDo: '千万不要为了“确认画面是不是真的”而去问女朋友细节——问出一个答案，大脑只会拿它合成下一个更刺眼的画面。'
+  },
+  {
+    id: 'compare',
+    label: '觉得自己不如别人/怕只是替代品',
+    cause: '背后往往藏着自我价值感偏低：“如果她爱过别人，那我对她来说还特别吗？”',
+    doNow: '1. 区分“出场顺序”和“当下选择”：你不是退而求其次，你是她看过世界后选定的成年人。\n2. 翻一翻备忘录里存下的“被爱具体小事”和你自己在恋爱之外的闪光点。\n3. 告诉自己：“过去爱过谁是曾经的她，今天牵着谁是现在的她。”',
+    dontDo: '不要问“你更爱我还是以前那个”——这种问题没有好答案，只会让两个人都委屈。'
+  },
+  {
+    id: 'ask',
+    label: '控制不住想追问细节/翻记录',
+    cause: '这是典型的“确认强迫循环”：焦虑 -> 追问 -> 舒服10分钟 -> 想到新漏洞 -> 更痛。',
+    doNow: '1. 立刻按下上面那个“20分钟缓冲小沙漏”。\n2. 真的扛不住时，跳过所有关于过去的问题，直接复制发那句“求抱抱卡片”。',
+    dontDo: '不要试探、不要套话，也不要在情绪上头时翻看手机或旧动态。'
+  },
+  {
+    id: 'cry',
+    label: '委屈想哭根本停不下来',
+    cause: '长时间神经紧绷加上自责（“我知道不该想但我好难受”）导致的过载，哭出来本身是在泄压。',
+    doNow: '1. 允许自己哭一会儿，不骂自己“没用”。\n2. 跟着左侧小云朵做90秒呼吸，把手轻轻捂在胸口。\n3. 15分钟后如果还难受，跟伴侣说：“我先睡一觉休息平复一下，明天白天再抱抱聊。”',
+    dontDo: '不要在深夜边哭边要求对方连续解释两小时，那会很快耗干两个人的耐心和能量。'
+  }
+];
+
+var CHOICES = [
+  {
+    id: 'choice_fast',
+    tag: '核心必选',
+    title: '选择一：信息断食 + 抱抱暗号',
+    fit: '每次问完只安心几分钟、知道越多反而越痛',
+    how: '双方关掉所有关于前任细节的话题阀门；同时开辟直通绿色通道——不问过去，只允许直接要抱抱和肯定。',
+    pitfall: '避坑：女生不要因为心软就“再多解释一句”，每次给新细节都是在给焦虑续费。'
+  },
+  {
+    id: 'choice_cbt',
+    tag: '内在脱敏',
+    title: '选择二：念头抽离 + 延迟缓冲（CBT）',
+    fit: '脑海自动放电影、深夜睡不着掉眼泪、有追问冲动',
+    how: '通过“想法≠事实贴标签”“20分钟缓冲小沙漏”“90秒呼吸”“23点睡前宵禁”降低大脑警报灵敏度。',
+    pitfall: '避坑：不是用“硬憋着不许难过”压抑自己，而是允许情绪来，但不顺着冲动去提问。'
+  },
+  {
+    id: 'choice_overwrite',
+    tag: '双人共建',
+    title: '选择三：高浓度“专属现在”覆盖计划',
+    fit: '总觉得自己不够特别、缺少当下存在感',
+    how: '把力气花在以后：每周解锁1件共同的“人生第一次”、写被爱小存折、定下1~3个月可期待的小计划。',
+    pitfall: '避坑：不要靠删正常照片、切断正常社交来换安全感，那样关系会越来越窒息。'
+  },
+  {
+    id: 'choice_therapy',
+    tag: '专业外援',
+    title: '选择四：预约心理咨询 / 伴侣咨询',
+    fit: '几乎每天崩溃哭泣、已有控制倾向或持续数周无好转',
+    how: '个人可找擅长强迫反刍/CBT/依恋创伤的咨询师；双方可做EFT（情绪取向伴侣治疗）梳理安全感。',
+    pitfall: '避坑：女朋友不是心理医生，把疗愈责任全扛在她身上，最后两个人都容易受伤。'
+  }
+];
+
+var PACT_RULES = [
+  { id: 'p1', text: '过去的故事正式封存，不再主动提也不再追问、深挖任何前任细节。' },
+  { id: 'p2', text: '不安上来时用约定的小暗号直接要拥抱，不用反问、冷战或试探代替。' },
+  { id: 'p3', text: '每晚23:00后开启夜间保护，不聊沉重或过去话题，留到白天精力好再说。' },
+  { id: 'p4', text: '情绪激动或哭泣超过15分钟，先各自喝水呼吸冷静，绝不互相指责。' },
+  { id: 'p5', text: '不把拥有过往当成过错，不查对方手机或限制正常的社交边界。' },
+  { id: 'p6', text: '每周至少留出一次“只属于我们的新体验”，把开心存进当下。' }
+];
+
+var REBOUND_MESSAGES = [
+  {
+    tag: '脑子突然闪回、好想追问细节',
+    avoid: '“你以前是不是也这样对他？你老实告诉我你们当时……”',
+    build: function (pet, code) {
+      return pet + '，我刚刚脑海里又有点乱想了，差点忍不住想问过去的事。但我记得我们的约定，不想拿旧影子刺伤我们。我现在先深呼吸散散步，你可以回我一句“我在”或者发个抱抱给我吗？';
+    }
+  },
+  {
+    tag: '突然很委屈想哭、怕自己不够好',
+    avoid: '“你根本没那么喜欢我吧，我是不是只是个替代品？”',
+    build: function (pet, code) {
+      return pet + '，我现在心里突然酸酸的、有点掉眼泪，安全感小怪兽又跑出来了。我知道不是你的错，只是现在很需要听你说一句你选的是我，可以抱抱我吗？';
+    }
+  },
+  {
+    tag: '只想直接用“安全暗号”求充电',
+    avoid: '（憋着闷气不说话，或者发一串冷冰冰的句号）',
+    build: function (pet, code) {
+      return '【' + code + '】' + pet + '，我现在情绪有点往下掉，不需要讲道理，只需要一个抱抱或者一句“想你啦”让我充个电～';
+    }
+  },
+  {
+    tag: '半夜睡不着情绪反扑（不熬夜拉扯版）',
+    avoid: '（凌晨一两点连发十几条小作文追问解释）',
+    build: function (pet, code) {
+      return pet + '，这么晚了不吵你睡觉啦。我刚才有一点点想哭，但我先用90秒呼吸慢慢躺着睡，明天白天精力好了再找你讨一个大大的抱抱好不好？晚安。';
+    }
+  },
+  {
+    tag: '对方忙着没及时回消息、越等越慌',
+    avoid: '“为什么这么久不回？是不是觉得我太烦了不想理我了？”',
+    build: function (pet, code) {
+      return pet + '，你先忙你的事情不用急！我刚才等消息的时候小脑瓜又自己乱编故事了，先发一条告诉你“我想你啦”，等你忙完有空再抱抱我～';
+    }
+  },
+  {
+    tag: '忍住了没问旧账、想向她讨夸奖',
+    avoid: '（独自忍完就算了，或者事后还在心里别扭）',
+    build: function (pet, code) {
+      return pet + '！报告一下：刚才突然有点不安，但我忍住没问细节自己缓了20分钟好多了！现在来领一个摸摸头表扬可以吗～';
+    }
+  }
+];
+
+var PARTNER_DOS_DONTS = [
+  {
+    scene: '1. 当他哭着追问“你们以前是不是也去过这里 / 谁更好”时',
+    dont: '详细回答细节、急着贬低前任、或陪着他一点点对时间线（这样只会喂出更多脑补画面）。',
+    do: '接住当下的眼泪，温和关掉细节阀门：“你难受我很心疼，但为了不再让你脑补受伤，细节我不回答啦，我现在先抱抱你。”'
+  },
+  {
+    scene: '2. 当他因为你的过去陷入低落和自我否定时',
+    dont: '因为内疚就为自己谈过恋爱反复道歉（这会悄悄强化“你有错、你欠他补偿”的错觉）。',
+    do: '坦荡区分过去和现在：“过去只是我走过的路，现在的我清醒又坚定，想要握紧的人是你。”'
+  },
+  {
+    scene: '3. 当情绪爆发在凌晨一两点时',
+    dont: '陪着熬通宵解释两三小时，最后两人都精疲力竭、第二天带着疲惫和委屈相处。',
+    do: '温柔但明确地喊暂停：“我先抱你10分钟顺顺气，但夜深了大脑容易放大害怕，我们现在先睡，明天白天我好好陪你。”'
+  },
+  {
+    scene: '4. 当他希望通过查手机、删朋友来换安心时',
+    dont: '为了让他别哭就一味退让隐私边界（过度退让只会让控制欲和不安一起膨胀）。',
+    do: '温柔分清边界：“我愿意日常多给你分享安全感，但查手机和断社交会让我们都不自由，我不能用这种方式证明爱你。”'
+  },
+  {
+    scene: '5. 当你已经尽力哄了却还是觉得好累时',
+    dont: '觉得“他还在哭就是我不够爱他/没哄好”，一个人悄悄内耗到底。',
+    do: '提醒自己：你是爱人不是心理医生。你能给稳定的偏爱，但心结需要他自己的练习或专业咨询师一起解。'
+  }
+];
+
+var HER_SCRIPTS = [
+  {
+    title: '当他正在崩溃掉眼泪时（先给体温，不讲道理）',
+    text: '“先别急着说话，也不要怪自己怎么又哭了。来，靠在我这里喘口气，我现在就在你身边，哪儿也不去。”'
+  },
+  {
+    title: '当他追问过去细节时（温柔但坚定立边界）',
+    text: '“我知道你是太在乎才想问，但我越说你的脑子只会越难受。我们不聊旧事情了，告诉我你现在想要我怎么抱你，好吗？”'
+  },
+  {
+    title: '当他觉得自己不如以前的人时',
+    text: '“你完全不用和任何人比。过去只是让我成长的路，而现在的你，是我看清自己想要什么之后最想牵手共度生活的人。”'
+  },
+  {
+    title: '当夜深了、需要暂停对话保护精力时',
+    text: '“我很在乎你的感受，但太晚了脑袋累了越聊越伤神。我给你倒杯温水抱你躺下，明天白天精神好了我再陪你抱抱。”'
+  }
+];
+
+var ASSESSMENT_ITEMS = [
+  '连续两周以上，几乎每天都因为你的过去而哭泣或陷入强烈内耗',
+  '脑海里会不受控制地闪现画面，哪怕理智知道不该想也完全停不下来',
+  '已经开始频繁查手机、反复盘问细节、或要求删正常记忆/切断正常社交',
+  '情绪已经明显影响他的睡眠、食欲、工作或学习状态',
+  '即使你给了稳定陪伴和清晰边界，他的焦虑不仅没降反而越来越重',
+  '曾出现激烈的自我厌恶、自伤念头或以极端方式逼迫保证的情况'
+];
+
+var WHISPERS = [
+  '眼泪掉下来的时候，我先接住你一秒，不急着坚强。',
+  '不用一下子变厉害，今天比昨天少难受5分钟就很棒了！',
+  '过去是合上的旧书，今天被稳稳牵住手的才是你。',
+  '大脑又在吓唬你啦？嘘——先深呼吸，我们回现实里。',
+  '你本身就是值得被偏爱的小熊，不用去和影子比较。',
+  '今天记得好好喝水、早点闭眼睡觉，熬夜会让怪兽变大哦。'
+];
+
+var MOOD_META = [
+  { val: 1, label: '想哭求抱' },
+  { val: 2, label: '有点委屈' },
+  { val: 3, label: '稳住啦' },
+  { val: 4, label: '暖暖的' },
+  { val: 5, label: '超踏实' }
+];
+
+var STORAGE_KEY = 'lof_cozy_hug_journal_28d_v2';
+var LEGACY_KEY = 'lof_relationship_security_28day_v1';
+var canLocalStorage = false;
+try {
+  localStorage.setItem('__hug_probe__', '1');
+  canLocalStorage = localStorage.getItem('__hug_probe__') === '1';
+  localStorage.removeItem('__hug_probe__');
+} catch (e) { canLocalStorage = false; }
+
+var state = {
+  activeTab: 'plan',
+  selectedDay: 1,
+  selectedPhase: 1,
+  showWeekOverview: false,
+  showPartnerTips: false,
+  petName: '宝宝',
+  safeWord: '我想充个电',
+  skin: 'auto',
+  daysData: {},
+  selectedChoices: ['choice_fast'],
+  selectedPact: ['p1', 'p2', 'p3'],
+  assessmentChecks: [],
+  activeSosId: 'flashback',
+  whisperIdx: 0,
+  updatedAt: 0
+};
+
+function parseCandidate(raw) {
+  try {
+    if (!raw) return null;
+    var obj = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (obj && typeof obj === 'object') return obj;
+  } catch (e) {}
+  return null;
+}
+
+function loadState() {
+  var candidates = [];
+  if (window.__SAVED_STATE__ && typeof window.__SAVED_STATE__ === 'object') {
+    candidates.push(window.__SAVED_STATE__);
+  }
+  if (canLocalStorage) {
+    try {
+      var ls1 = parseCandidate(localStorage.getItem(STORAGE_KEY));
+      var ls2 = parseCandidate(localStorage.getItem(LEGACY_KEY));
+      if (ls1) candidates.push(ls1);
+      if (ls2) candidates.push(ls2);
+    } catch (e) {}
+  }
+  try {
+    if (window.name && window.name.indexOf('HUG_STATE:') === 0) {
+      var wn = parseCandidate(window.name.slice('HUG_STATE:'.length));
+      if (wn) candidates.push(wn);
+    }
+  } catch (e) {}
+
+  if (candidates.length > 0) {
+    candidates.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+    state = Object.assign(state, candidates[0]);
+  }
+}
+
+function saveState() {
+  state.updatedAt = Date.now();
+  var serialized = JSON.stringify(state);
+  if (canLocalStorage) {
+    try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+  }
+  try { window.name = 'HUG_STATE:' + serialized; } catch (e) {}
+  updateStorageStatus();
+}
+
+function updateStorageStatus() {
+  var el = document.getElementById('storage-status');
+  var desc = document.getElementById('backup-drawer-desc');
+  var hasEmbedded = !!(window.__SAVED_STATE__ && window.__SAVED_STATE__.updatedAt);
+  if (canLocalStorage) {
+    if (el) {
+      el.textContent = '自动保存中：同一浏览器刷新/重开都会保留印章' + (hasEmbedded ? '（且已含文件内存档）' : '');
+      el.className = 'text-xs text-[var(--success)] pt-0.5';
+    }
+    if (desc) desc.textContent = '当前浏览器支持本地自动保存，同设备刷新不丢；换手机、换浏览器或发给对方前建议下载新文件或复制恢复码。';
+  } else {
+    if (el) {
+      el.textContent = '提示：当前预览窗禁用了本地缓存，关闭后印章会重置 · 请点「保存 / 备份进度」下载含印章的新HTML或复制恢复码';
+      el.className = 'text-xs font-medium text-[var(--warning)] pt-0.5';
+    }
+    if (desc) desc.textContent = '当前打开方式（如沙盒预览窗或微信内置页）限制了本地存储，建议用以下两种方法把印章永久存下来：';
+  }
+}
+
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2400);
+}
+
+// Cute SVG Helpers
+function getMascotSVG(moodVal) {
+  // Returns reactive cozy cloud + bear duo SVG based on mood (0..5)
+  var eyeLeft, eyeRight, mouth, extra = '';
+  if (moodVal === 1) {
+    eyeLeft = '<path d="M48 44l6 3-6 3" fill="none" stroke="var(--cute-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+    eyeRight = '<path d="M74 44l-6 3 6 3" fill="none" stroke="var(--cute-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+    mouth = '<path d="M57 54c3-2.5 5-2.5 8 0" fill="none" stroke="var(--cute-ink)" stroke-width="2" stroke-linecap="round"/>';
+    extra = '<ellipse cx="47" cy="54" rx="2.2" ry="3.4" fill="var(--cute-sky)"/><ellipse cx="75" cy="54" rx="2.2" ry="3.4" fill="var(--cute-sky)"/>';
+  } else if (moodVal === 2) {
+    eyeLeft = '<circle cx="50" cy="46" r="2.6" fill="var(--cute-ink)"/>';
+    eyeRight = '<circle cx="72" cy="46" r="2.6" fill="var(--cute-ink)"/>';
+    mouth = '<path d="M58 54c2-1.5 4-1.5 6 0" fill="none" stroke="var(--cute-ink)" stroke-width="2" stroke-linecap="round"/>';
+  } else if (moodVal >= 4) {
+    eyeLeft = '<path d="M47 47c2-3.5 5-3.5 7 0" fill="none" stroke="var(--cute-ink)" stroke-width="2.3" stroke-linecap="round"/>';
+    eyeRight = '<path d="M68 47c2-3.5 5-3.5 7 0" fill="none" stroke="var(--cute-ink)" stroke-width="2.3" stroke-linecap="round"/>';
+    mouth = '<path d="M57 52c2.5 3.5 5.5 3.5 8 0" fill="none" stroke="var(--cute-ink)" stroke-width="2.2" stroke-linecap="round"/>';
+    extra = '<path d="M98 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="var(--cute-butter)"/>';
+  } else {
+    eyeLeft = '<circle cx="50" cy="46" r="2.8" fill="var(--cute-ink)"/><circle cx="51" cy="45" r="0.9" fill="#ffffff"/>';
+    eyeRight = '<circle cx="72" cy="46" r="2.8" fill="var(--cute-ink)"/><circle cx="73" cy="45" r="0.9" fill="#ffffff"/>';
+    mouth = '<path d="M58 53c2 2.2 4 2.2 6 0" fill="none" stroke="var(--cute-ink)" stroke-width="2" stroke-linecap="round"/>';
+  }
+
+  return '<svg viewBox="14 10 94 74" class="w-full h-full" aria-hidden="true">' +
+    // Soft backdrop sparkle
+    '<circle cx="22" cy="24" r="3" fill="var(--cute-butter)" opacity="0.7"/>' +
+    '<circle cx="104" cy="64" r="2.5" fill="var(--cute-mint)" opacity="0.7"/>' +
+    // Cute rounded bear ears
+    '<circle cx="40" cy="26" r="10" fill="#fffaf4" stroke="var(--cute-ink)" stroke-width="2.2"/>' +
+    '<circle cx="40" cy="26" r="5" fill="var(--cute-blush)"/>' +
+    '<circle cx="82" cy="26" r="10" fill="#fffaf4" stroke="var(--cute-ink)" stroke-width="2.2"/>' +
+    '<circle cx="82" cy="26" r="5" fill="var(--cute-blush)"/>' +
+    // Chubby mochi bear body
+    '<rect x="30" y="24" width="62" height="54" rx="28" fill="#ffffff" stroke="var(--cute-ink)" stroke-width="2.3"/>' +
+    // Rosy cheeks
+    '<ellipse cx="44" cy="51" rx="5.5" ry="3.2" fill="var(--cute-blush)"/>' +
+    '<ellipse cx="78" cy="51" rx="5.5" ry="3.2" fill="var(--cute-blush)"/>' +
+    // Cute paws holding a tiny warm heart
+    '<path d="M61 73s-8-5.5-10-10a5.2 5.2 0 0 1 10-2.8A5.2 5.2 0 0 1 71 63c-2 4.5-10 10-10 10Z" fill="var(--cute-peach)"/>' +
+    '<circle cx="46" cy="63" r="5.5" fill="#ffffff" stroke="var(--cute-ink)" stroke-width="2"/>' +
+    '<circle cx="76" cy="63" r="5.5" fill="#ffffff" stroke="var(--cute-ink)" stroke-width="2"/>' +
+    eyeLeft + eyeRight + mouth + extra +
+    '</svg>';
+}
+
+function getMoodFaceSVG(val) {
+  var eyeL, eyeR, mouth, bg = '#ffffff';
+  if (val === 1) {
+    eyeL = '<path d="M9 11l3 2-3 2" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+    eyeR = '<path d="M19 11l-3 2 3 2" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+    mouth = '<path d="M11 19c2-2 4-2 6 0" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+  } else if (val === 2) {
+    eyeL = '<circle cx="10.5" cy="12" r="1.5" fill="var(--cute-ink)"/>';
+    eyeR = '<circle cx="17.5" cy="12" r="1.5" fill="var(--cute-ink)"/>';
+    mouth = '<path d="M11 18.5c2-1 4-1 6 0" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+  } else if (val === 3) {
+    eyeL = '<circle cx="10.5" cy="12" r="1.5" fill="var(--cute-ink)"/>';
+    eyeR = '<circle cx="17.5" cy="12" r="1.5" fill="var(--cute-ink)"/>';
+    mouth = '<path d="M11 17.5c2 1.2 4 1.2 6 0" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+  } else if (val === 4) {
+    eyeL = '<circle cx="10.5" cy="12" r="1.5" fill="var(--cute-ink)"/>';
+    eyeR = '<circle cx="17.5" cy="12" r="1.5" fill="var(--cute-ink)"/>';
+    mouth = '<path d="M10.5 16.5c2 2.5 5 2.5 7 0" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+  } else {
+    eyeL = '<path d="M8.5 13c1-2 3-2 4 0" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+    eyeR = '<path d="M15.5 13c1-2 3-2 4 0" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+    mouth = '<path d="M10.5 16.5c2 2.8 5 2.8 7 0" fill="none" stroke="var(--cute-ink)" stroke-width="1.8" stroke-linecap="round"/>';
+  }
+  return '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">' +
+    '<circle cx="14" cy="14" r="12" fill="' + bg + '" stroke="var(--cute-ink)" stroke-width="1.8"/>' +
+    '<circle cx="8" cy="15.5" r="2" fill="var(--cute-blush)"/>' +
+    '<circle cx="20" cy="15.5" r="2" fill="var(--cute-blush)"/>' +
+    eyeL + eyeR + mouth + '</svg>';
+}
+
+function getStickerSVG(dayNum) {
+  var kind = dayNum % 5;
+  if (kind === 1) return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z" fill="var(--cute-peach)"/></svg>';
+  if (kind === 2) return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2L22 9.2l-5 4.9 1.2 6.9L12 17.7 5.8 21 7 14.1 2 9.2l7.1-1L12 2Z" fill="var(--cute-butter)"/></svg>';
+  if (kind === 3) return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10M12 10c0-4 3-6 6-6 0 4-2 6-6 6ZM12 13c0-3-3-5-6-5 0 3 2 5 6 5Z" fill="var(--cute-mint)" stroke="var(--cute-mint)" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  if (kind === 4) return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 18H8a5 5 0 1 1 1.4-9.8A6 6 0 0 1 20 11a3.5 3.5 0 0 1-2.5 7Z" fill="var(--cute-sky)"/></svg>';
+  return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="var(--cute-butter)"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3" stroke="var(--cute-butter)" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+
+function petMascot() {
+  var svgBox = document.getElementById('hero-mascot-svg');
+  svgBox.classList.remove('mascot-squish');
+  void svgBox.offsetWidth;
+  svgBox.classList.add('mascot-squish');
+  state.whisperIdx = (state.whisperIdx + 1) % WHISPERS.length;
+  document.getElementById('mascot-bubble').textContent = WHISPERS[state.whisperIdx];
+}
+
+function spawnHeartBurst(ev) {
+  if (!ev || !ev.clientX) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var colors = ['var(--cute-peach)', 'var(--cute-butter)', 'var(--cute-mint)', 'var(--cute-sky)'];
+  for (var i = 0; i < 6; i++) {
+    var el = document.createElement('div');
+    el.className = 'burst-particle';
+    el.style.left = (ev.clientX + (i - 2.5) * 18) + 'px';
+    el.style.top = (ev.clientY - 12) + 'px';
+    el.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z" fill="' + colors[i % colors.length] + '"/></svg>';
+    document.body.appendChild(el);
+    (function (node) {
+      setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 900);
+    })(el);
+  }
+}
+
+function cycleSkin() {
+  var order = ['auto', 'peach', 'mint'];
+  var next = order[(order.indexOf(state.skin || 'auto') + 1) % order.length];
+  state.skin = next;
+  saveState();
+  applySkin(next);
+  if (state.activeTab === 'review') renderMoodChart();
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  saveState();
+  document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+  var target = document.getElementById('panel-' + tab);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    var active = btn.getAttribute('data-tab') === tab;
+    if (active) {
+      btn.style.backgroundColor = 'var(--cute-btn-bg)';
+      btn.style.color = 'var(--cute-btn-fg)';
+      btn.className = 'tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer shadow-sm';
+    } else {
+      btn.style.backgroundColor = '';
+      btn.style.color = '';
+      btn.className = 'tab-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold surface-card text-[var(--foreground)] hover:opacity-85 transition cursor-pointer';
+    }
+  });
+
+  if (tab === 'review') {
+    renderMoodChart();
+    renderAssessment();
+  }
+}
+
+function getDayRecord(dayNum) {
+  return state.daysData[String(dayNum)] || { done: false, mood: 0, note: '' };
+}
+
+function updateStats() {
+  var doneCount = 0;
+  var moodSum = 0;
+  var moodCount = 0;
+  var firstUndone = 28;
+  for (var d = 1; d <= 28; d++) {
+    var rec = getDayRecord(d);
+    if (rec.done) doneCount++;
+    else if (d < firstUndone) firstUndone = d;
+    if (rec.mood && rec.mood > 0) {
+      moodSum += rec.mood;
+      moodCount++;
+    }
+  }
+  if (doneCount === 28) firstUndone = 28;
+
+  document.getElementById('ribbon-summary').textContent = '已集齐 ' + doneCount + ' / 28 枚抱抱印章 · 建议今日：Day ' + firstUndone;
+  document.getElementById('ribbon-mood').textContent = moodCount > 0 ? '平均安稳感：' + (moodSum / moodCount).toFixed(1) + ' / 5 分' : '平均安稳感：等待第一天打分';
+  var pct = Math.max(4, Math.round((doneCount / 28) * 100));
+  document.getElementById('progress-bar').style.width = pct + '%';
+
+  var curRec = getDayRecord(state.selectedDay);
+  document.getElementById('hero-mascot-svg').innerHTML = getMascotSVG(curRec.mood || 0);
+}
+
+function renderPhaseCards() {
+  var container = document.getElementById('phase-cards');
+  container.innerHTML = '';
+  var activePhaseObj = PHASES[state.selectedPhase - 1];
+  document.getElementById('phase-desc-tip').textContent = activePhaseObj.desc;
+
+  PHASES.forEach(function (ph) {
+    var active = state.selectedPhase === ph.id;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.onclick = function () {
+      state.selectedPhase = ph.id;
+      var startDay = (ph.id - 1) * 7 + 1;
+      if (state.selectedDay < startDay || state.selectedDay > ph.id * 7) state.selectedDay = startDay;
+      saveState();
+      renderPlanView();
+    };
+    btn.className = 'text-left rounded-xl p-2.5 transition cursor-pointer ' + (active ? 'tint-peach font-bold' : 'surface-soft');
+    btn.innerHTML =
+      '<div class="text-xs text-[var(--foreground)]">' + ph.title + '</div>' +
+      '<div class="text-xs text-[var(--muted-foreground)] font-normal">' + ph.range + '</div>';
+    container.appendChild(btn);
+  });
+}
+
+function renderDayGrid() {
+  var grid = document.getElementById('day-grid');
+  grid.innerHTML = '';
+  DAYS.forEach(function (d) {
+    var rec = getDayRecord(d.day);
+    var isSelected = state.selectedDay === d.day;
+    var inPhase = d.phase === state.selectedPhase;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.onclick = function () { selectDay(d.day); };
+    btn.setAttribute('aria-label', '第' + d.day + '天 ' + (rec.done ? '已完成' : '未完成'));
+
+    var cls = 'rounded-xl py-2 px-1 flex flex-col items-center justify-center gap-0.5 text-xs transition cursor-pointer ';
+    if (isSelected) {
+      cls += 'font-bold shadow-sm ';
+      btn.style.backgroundColor = 'var(--cute-btn-bg)';
+      btn.style.color = 'var(--cute-btn-fg)';
+    } else if (rec.done) {
+      cls += 'tint-mint font-semibold text-[var(--foreground)]';
+    } else if (inPhase) {
+      cls += 'surface-soft text-[var(--foreground)] font-medium';
+    } else {
+      cls += 'surface-soft text-[var(--muted-foreground)] opacity-60';
+    }
+    btn.className = cls;
+
+    if (rec.done) {
+      btn.innerHTML = '<span class="stamp-anim bg-[var(--card)] rounded-full w-5 h-5 inline-flex items-center justify-center">' + getStickerSVG(d.day) + '</span><span>' + d.day + '</span>';
+    } else {
+      btn.innerHTML = '<svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="2" fill="currentColor" opacity="0.35"/></svg><span>' + d.day + '</span>';
+    }
+    grid.appendChild(btn);
+  });
+}
+
+function selectDay(dayNum) {
+  state.selectedDay = dayNum;
+  state.selectedPhase = DAYS[dayNum - 1].phase;
+  saveState();
+  renderPlanView();
+}
+
+function toggleWeekOverview() {
+  state.showWeekOverview = !state.showWeekOverview;
+  renderWeekOverview();
+}
+
+function renderWeekOverview() {
+  var container = document.getElementById('week-overview-container');
+  var btn = document.getElementById('toggle-view-btn');
+  if (!state.showWeekOverview) {
+    container.classList.add('hidden');
+    btn.textContent = '本周一览';
+    return;
+  }
+  container.classList.remove('hidden');
+  btn.textContent = '收起一览';
+  var ph = PHASES[state.selectedPhase - 1];
+  document.getElementById('week-overview-title').textContent = ph.title + '（' + ph.range + '）';
+  var list = document.getElementById('week-overview-list');
+  list.innerHTML = '';
+  DAYS.filter(function (d) { return d.phase === state.selectedPhase; }).forEach(function (d) {
+    var rec = getDayRecord(d.day);
+    var row = document.createElement('button');
+    row.type = 'button';
+    row.onclick = function () { selectDay(d.day); };
+    row.className = 'w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--card)] text-xs cursor-pointer hover:opacity-85 transition';
+    row.innerHTML = '<span class="font-medium text-[var(--foreground)]">Day ' + d.day + ' · ' + d.title + '</span>' +
+      '<span class="shrink-0 font-semibold ' + (rec.done ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]') + '">' + (rec.done ? '已盖章' : '去看看') + '</span>';
+    list.appendChild(row);
+  });
+}
+
+function renderDayDetail() {
+  var info = DAYS[state.selectedDay - 1];
+  var rec = getDayRecord(state.selectedDay);
+  var ph = PHASES[info.phase - 1];
+
+  document.getElementById('detail-day-badge').textContent = 'Day ' + info.day + ' / 28';
+  document.getElementById('detail-phase-label').textContent = ph.title;
+  document.getElementById('detail-title').textContent = info.title;
+  document.getElementById('detail-anchor').textContent = info.anchor;
+  document.getElementById('detail-him').textContent = info.him;
+  document.getElementById('detail-her').textContent = info.her;
+  document.getElementById('detail-prompt').textContent = info.prompt;
+
+  var noteInput = document.getElementById('day-note');
+  noteInput.value = rec.note || '';
+  noteInput.oninput = function () {
+    var cur = getDayRecord(state.selectedDay);
+    cur.note = noteInput.value;
+    state.daysData[String(state.selectedDay)] = cur;
+    saveState();
+  };
+
+  var moodBox = document.getElementById('mood-selector');
+  moodBox.innerHTML = '';
+  MOOD_META.forEach(function (m) {
+    var active = rec.mood === m.val;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'flex-1 min-w-[68px] flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-xs whitespace-nowrap transition cursor-pointer ' + (
+      active ? 'tint-peach font-bold shadow-sm text-[var(--foreground)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+    );
+    b.innerHTML = getMoodFaceSVG(m.val) + '<span>' + m.label + '</span>';
+    b.onclick = function () {
+      var cur = getDayRecord(state.selectedDay);
+      cur.mood = m.val;
+      state.daysData[String(state.selectedDay)] = cur;
+      saveState();
+      renderDayDetail();
+      updateStats();
+    };
+    moodBox.appendChild(b);
+  });
+
+  var pill = document.getElementById('detail-status-pill');
+  var chkBtn = document.getElementById('checkin-btn');
+  if (rec.done) {
+    pill.textContent = '今日印章已盖好';
+    pill.className = 'text-xs font-semibold text-[var(--success)]';
+    chkBtn.textContent = '已盖印章（点此取消）';
+    chkBtn.style.backgroundColor = 'var(--cute-btn-mint)';
+  } else {
+    pill.textContent = '等待盖章';
+    pill.className = 'text-xs font-medium text-[var(--muted-foreground)]';
+    chkBtn.textContent = '盖上今日抱抱印章';
+    chkBtn.style.backgroundColor = 'var(--cute-btn-bg)';
+  }
+}
+
+function toggleCurrentDayDone(ev) {
+  var cur = getDayRecord(state.selectedDay);
+  cur.done = !cur.done;
+  if (cur.done && (!cur.mood || cur.mood === 0)) cur.mood = 3;
+  state.daysData[String(state.selectedDay)] = cur;
+  saveState();
+  renderPlanView();
+  if (cur.done) {
+    spawnHeartBurst(ev);
+    showToast('Day ' + state.selectedDay + ' 印章盖好啦，今天也很棒！');
+  } else {
+    showToast('已取消本日印章');
+  }
+}
+
+function renderPlanView() {
+  renderPhaseCards();
+  renderDayGrid();
+  renderWeekOverview();
+  renderDayDetail();
+  updateStats();
+}
+
+// --- SOS BREATH CLOUD (90s: 4s inhale, 4s hold, 6s exhale) ---
+var breathInterval = null;
+var breathRemaining = 90;
+var breathRunning = false;
+
+function updateBreathVisual() {
+  var cloud = document.getElementById('breath-cloud-box');
+  var cue = document.getElementById('breath-cue');
+  var sec = document.getElementById('breath-sec');
+  sec.textContent = breathRemaining + ' 秒';
+
+  if (!breathRunning) {
+    cloud.className = 'breath-cloud flex flex-col items-center justify-center';
+    cue.textContent = breathRemaining === 0 ? '90秒风浪过去啦，真棒' : '准备好了就点下面';
+    return;
+  }
+  var elapsed = 90 - breathRemaining;
+  var pos = elapsed % 14;
+  if (pos < 4) {
+    cue.textContent = '跟着小云朵慢慢吸气…';
+    cloud.className = 'breath-cloud breath-inhale flex flex-col items-center justify-center';
+  } else if (pos < 8) {
+    cue.textContent = '轻轻屏住，稳稳地待着…';
+    cloud.className = 'breath-cloud breath-hold flex flex-col items-center justify-center';
+  } else {
+    cue.textContent = '长长呼出所有委屈…';
+    cloud.className = 'breath-cloud breath-exhale flex flex-col items-center justify-center';
+  }
+}
+
+function toggleBreathTimer() {
+  var btn = document.getElementById('breath-start-btn');
+  if (breathRunning) {
+    clearInterval(breathInterval);
+    breathRunning = false;
+    btn.textContent = '继续呼吸';
+    updateBreathVisual();
+    return;
+  }
+  if (breathRemaining <= 0) breathRemaining = 90;
+  breathRunning = true;
+  btn.textContent = '暂停';
+  updateBreathVisual();
+  breathInterval = setInterval(function () {
+    breathRemaining--;
+    if (breathRemaining <= 0) {
+      breathRemaining = 0;
+      clearInterval(breathInterval);
+      breathRunning = false;
+      btn.textContent = '再来一轮';
+      showToast('90秒过去啦，去喝口温水歇一歇');
+    }
+    updateBreathVisual();
+  }, 1000);
+}
+
+function resetBreathTimer() {
+  clearInterval(breathInterval);
+  breathRunning = false;
+  breathRemaining = 90;
+  document.getElementById('breath-start-btn').textContent = '陪我呼吸 90 秒';
+  updateBreathVisual();
+}
+
+// --- 20-MINUTE DELAY TIMER ---
+var delayInterval = null;
+var delayRemaining = 20 * 60;
+var delayRunning = false;
+
+function formatClock(sec) {
+  var m = Math.floor(sec / 60);
+  var s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function toggleDelayTimer() {
+  var btn = document.getElementById('delay-btn');
+  var tip = document.getElementById('delay-tip');
+  if (delayRunning) {
+    clearInterval(delayInterval);
+    delayRunning = false;
+    btn.textContent = '继续缓冲';
+    return;
+  }
+  if (delayRemaining <= 0) delayRemaining = 20 * 60;
+  delayRunning = true;
+  btn.textContent = '暂停';
+  tip.textContent = '缓冲中：去洗把脸、散步或喝口水，先把手机放一边。';
+  delayInterval = setInterval(function () {
+    delayRemaining--;
+    document.getElementById('delay-clock').textContent = formatClock(delayRemaining);
+    if (delayRemaining <= 0) {
+      clearInterval(delayInterval);
+      delayRunning = false;
+      btn.textContent = '重新计时';
+      tip.textContent = '20分钟到了！刚才非问不可的事，现在还像刚才那么着急吗？';
+      showToast('你稳住了20分钟冲动，超厉害！');
+    }
+  }, 1000);
+}
+
+function resetDelayTimer() {
+  clearInterval(delayInterval);
+  delayRunning = false;
+  delayRemaining = 20 * 60;
+  document.getElementById('delay-clock').textContent = '20:00';
+  document.getElementById('delay-btn').textContent = '开始 20 分钟缓冲';
+  document.getElementById('delay-tip').textContent = '大多数追问冲动，会在15分钟后自然下降一半以上';
+}
+
+function renderSosScenarios() {
+  var btns = document.getElementById('sos-scenario-btns');
+  var box = document.getElementById('sos-scenario-box');
+  btns.innerHTML = '';
+  SOS_SCENARIOS.forEach(function (sc) {
+    var active = state.activeSosId === sc.id;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = sc.label;
+    b.className = 'px-3.5 py-2 rounded-full text-xs font-medium transition cursor-pointer ' + (active ? 'font-bold shadow-sm' : 'surface-soft text-[var(--foreground)]');
+    if (active) {
+      b.style.backgroundColor = 'var(--cute-btn-bg)';
+      b.style.color = 'var(--cute-btn-fg)';
+    }
+    b.onclick = function () { state.activeSosId = sc.id; renderSosScenarios(); };
+    btns.appendChild(b);
+  });
+
+  var cur = SOS_SCENARIOS.find(function (x) { return x.id === state.activeSosId; }) || SOS_SCENARIOS[0];
+  box.innerHTML =
+    '<div class="space-y-1">' +
+      '<div class="text-xs font-bold text-[var(--muted-foreground)]">为什么大脑会突然这样？</div>' +
+      '<p class="text-sm text-[var(--foreground)]">' + cur.cause + '</p>' +
+    '</div>' +
+    '<div class="space-y-1 pt-3">' +
+      '<div class="text-xs font-bold text-[var(--success)]">此刻立刻能做的 3 步</div>' +
+      '<p class="text-sm text-[var(--foreground)] whitespace-pre-line">' + cur.doNow + '</p>' +
+    '</div>' +
+    '<div class="space-y-1 pt-3">' +
+      '<div class="text-xs font-bold text-[var(--error)]">千万避开的坑</div>' +
+      '<p class="text-sm text-[var(--foreground)]">' + cur.dontDo + '</p>' +
+    '</div>';
+}
+
+// --- CHOICES & PACT ---
+function renderChoices() {
+  var grid = document.getElementById('choices-grid');
+  grid.innerHTML = '';
+  CHOICES.forEach(function (ch) {
+    var selected = state.selectedChoices.indexOf(ch.id) !== -1;
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'text-left rounded-2xl p-4 sm:p-5 transition cursor-pointer space-y-2.5 ' + (selected ? 'tint-peach shadow-sm' : 'surface-soft');
+    card.onclick = function () {
+      var idx = state.selectedChoices.indexOf(ch.id);
+      if (idx === -1) state.selectedChoices.push(ch.id);
+      else state.selectedChoices.splice(idx, 1);
+      saveState();
+      renderChoices();
+    };
+    card.innerHTML =
+      '<div class="flex items-center justify-between gap-2">' +
+        '<span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] text-xs font-medium text-[var(--muted-foreground)]">' + ch.tag + '</span>' +
+        '<span class="text-xs font-bold ' + (selected ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]') + '">' + (selected ? '已选入方案' : '点击选择') + '</span>' +
+      '</div>' +
+      '<h3 class="text-sm font-bold text-[var(--foreground)]">' + ch.title + '</h3>' +
+      '<p class="text-xs text-[var(--muted-foreground)]">适用：' + ch.fit + '</p>' +
+      '<p class="text-sm text-[var(--foreground)]">' + ch.how + '</p>' +
+      '<p class="text-xs text-[var(--warning)]">' + ch.pitfall + '</p>';
+    grid.appendChild(card);
+  });
+
+  var pactBox = document.getElementById('pact-options');
+  pactBox.innerHTML = '';
+  PACT_RULES.forEach(function (pr) {
+    var checked = state.selectedPact.indexOf(pr.id) !== -1;
+    var label = document.createElement('label');
+    label.className = 'flex items-start gap-2.5 p-3 rounded-xl cursor-pointer text-xs ' + (checked ? 'tint-mint text-[var(--foreground)] font-medium' : 'surface-soft text-[var(--foreground)]');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = checked;
+    cb.className = 'mt-0.5 accent-[var(--cute-peach)]';
+    cb.onchange = function () {
+      var idx = state.selectedPact.indexOf(pr.id);
+      if (cb.checked && idx === -1) state.selectedPact.push(pr.id);
+      if (!cb.checked && idx !== -1) state.selectedPact.splice(idx, 1);
+      saveState();
+      renderChoices();
+    };
+    var span = document.createElement('span');
+    span.textContent = pr.text;
+    label.appendChild(cb);
+    label.appendChild(span);
+    pactBox.appendChild(label);
+  });
+
+  var chosenLines = PACT_RULES.filter(function (pr) { return state.selectedPact.indexOf(pr.id) !== -1; })
+    .map(function (pr) { return '• ' + pr.text; });
+  document.getElementById('pact-preview').textContent =
+    '【我们的抱抱小约定】\n' +
+    '我们站在同一边，一起照顾情绪，也一起保护彼此的舒服：\n' +
+    (chosenLines.length ? chosenLines.join('\n') : '（请从上方勾选至少一条约定）') +
+    '\n—— 今天选择牵手的，是现在的我们。';
+}
+
+// --- REBOUND MESSAGES (FOR HIM TO SEND HER) & COLLAPSIBLE COMPANION GUIDE ---
+function renderReboundMessages() {
+  var container = document.getElementById('rebound-messages-list');
+  if (!container) return;
+  container.innerHTML = '';
+  var pet = (state.petName || '').trim() || '宝宝';
+  var code = (state.safeWord || '').trim() || '我想充个电';
+
+  REBOUND_MESSAGES.forEach(function (item, idx) {
+    var card = document.createElement('div');
+    card.className = 'tint-peach rounded-2xl p-4 flex flex-col justify-between gap-3';
+
+    var top = document.createElement('div');
+    top.className = 'space-y-2';
+
+    var tagEl = document.createElement('div');
+    tagEl.className = 'text-xs font-bold text-[var(--foreground)]';
+    tagEl.textContent = item.tag;
+
+    var avoidEl = document.createElement('div');
+    avoidEl.className = 'text-xs text-[var(--muted-foreground)]';
+    avoidEl.textContent = '少发这种伤人话：' + item.avoid;
+
+    var msgEl = document.createElement('p');
+    var mid = 'rebound-msg-' + idx;
+    msgEl.id = mid;
+    msgEl.className = 'text-sm text-[var(--foreground)] bg-[var(--card)] rounded-xl p-3.5 leading-relaxed';
+    msgEl.textContent = item.build(pet, code);
+
+    top.appendChild(tagEl);
+    top.appendChild(avoidEl);
+    top.appendChild(msgEl);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-peach self-start px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-90 transition';
+    btn.textContent = '复制发给她';
+    btn.onclick = function () { copyTextById(mid); };
+
+    card.appendChild(top);
+    card.appendChild(btn);
+    container.appendChild(card);
+  });
+}
+
+function togglePartnerTips() {
+  state.showPartnerTips = !state.showPartnerTips;
+  var body = document.getElementById('partner-tips-body');
+  var btn = document.getElementById('partner-tips-btn');
+  if (!body || !btn) return;
+  if (state.showPartnerTips) {
+    body.classList.remove('hidden');
+    btn.textContent = '收起备忘';
+  } else {
+    body.classList.add('hidden');
+    btn.textContent = '展开查看';
+  }
+}
+
+function renderPartnerGuide() {
+  var petInput = document.getElementById('pet-name-input');
+  var wordInput = document.getElementById('safe-word-input');
+  if (petInput && wordInput) {
+    petInput.value = state.petName || '宝宝';
+    wordInput.value = state.safeWord || '我想充个电';
+    petInput.oninput = function () {
+      state.petName = petInput.value;
+      saveState();
+      renderReboundMessages();
+    };
+    wordInput.oninput = function () {
+      state.safeWord = wordInput.value;
+      saveState();
+      renderReboundMessages();
+    };
+  }
+  renderReboundMessages();
+
+  var list = document.getElementById('dos-donts-list');
+  list.innerHTML = '';
+  PARTNER_DOS_DONTS.forEach(function (item) {
+    var box = document.createElement('div');
+    box.className = 'surface-soft rounded-2xl p-4 space-y-3';
+    box.innerHTML =
+      '<div class="text-sm font-bold text-[var(--foreground)]">' + item.scene + '</div>' +
+      '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+        '<div class="rounded-xl bg-[var(--card)] p-3.5 space-y-1">' +
+          '<div class="text-xs font-bold text-[var(--error)]">容易越哄越糟的做法</div>' +
+          '<div class="text-sm text-[var(--foreground)]">' + item.dont + '</div>' +
+        '</div>' +
+        '<div class="rounded-xl tint-mint p-3.5 space-y-1">' +
+          '<div class="text-xs font-bold text-[var(--success)]">温柔有效又不内耗的帮法</div>' +
+          '<div class="text-sm text-[var(--foreground)]">' + item.do + '</div>' +
+        '</div>' +
+      '</div>';
+    list.appendChild(box);
+  });
+
+  var scripts = document.getElementById('her-scripts-list');
+  scripts.innerHTML = '';
+  HER_SCRIPTS.forEach(function (sc, idx) {
+    var card = document.createElement('div');
+    card.className = 'tint-peach rounded-2xl p-4 flex flex-col justify-between gap-3';
+    var sid = 'her-script-' + idx;
+    card.innerHTML =
+      '<div class="space-y-1.5">' +
+        '<div class="text-xs font-bold text-[var(--foreground)]">' + sc.title + '</div>' +
+        '<p id="' + sid + '" class="text-sm text-[var(--foreground)] bg-[var(--card)] rounded-xl p-3">' + sc.text + '</p>' +
+      '</div>' +
+      '<button type="button" onclick="copyTextById(\'' + sid + '\')" class="self-start px-3.5 py-1.5 rounded-full bg-[var(--card)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-85 transition">复制这句话</button>';
+    scripts.appendChild(card);
+  });
+}
+
+// --- REVIEW CHART & ASSESSMENT ---
+function renderMoodChart() {
+  var container = document.getElementById('mood-chart-container');
+  var width = 660, height = 210, padL = 44, padR = 16, padT = 18, padB = 30;
+  var plotW = width - padL - padR, plotH = height - padT - padB;
+
+  var points = [];
+  for (var d = 1; d <= 28; d++) {
+    var rec = getDayRecord(d);
+    if (rec.mood && rec.mood > 0) {
+      points.push({
+        day: d,
+        mood: rec.mood,
+        x: padL + ((d - 1) / 27) * plotW,
+        y: padT + ((5 - rec.mood) / 4) * plotH
+      });
+    }
+  }
+
+  var svg = '<svg viewBox="0 0 ' + width + ' ' + height + '" class="w-full h-auto" role="img" aria-label="28天心情晴雨走势图">';
+  for (var v = 1; v <= 5; v++) {
+    var gy = padT + ((5 - v) / 4) * plotH;
+    svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (width - padR) + '" y2="' + gy + '" stroke="var(--card-border)" stroke-dasharray="4 4" />';
+    svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="12" fill="var(--muted-foreground)">' + v + '分</text>';
+  }
+  [1, 7, 14, 21, 28].forEach(function (d) {
+    var gx = padL + ((d - 1) / 27) * plotW;
+    svg += '<text x="' + gx + '" y="' + (height - 8) + '" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">D' + d + '</text>';
+  });
+
+  if (points.length >= 2) {
+    var dAttr = points.map(function (p, i) { return (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' ');
+    svg += '<path d="' + dAttr + '" fill="none" stroke="var(--cute-peach)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />';
+  }
+  points.forEach(function (p) {
+    svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5" fill="var(--cute-peach)" stroke="var(--card)" stroke-width="2">' +
+      '<title>Day ' + p.day + '：' + p.mood + ' 分</title></circle>';
+  });
+  if (points.length === 0) {
+    svg += '<text x="' + (width / 2) + '" y="' + (height / 2) + '" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">去“今日手账”点选小表情并盖章后，这里就会画成暖暖的折线图</text>';
+  }
+  svg += '</svg>';
+  container.innerHTML = svg;
+}
+
+function renderAssessment() {
+  var list = document.getElementById('assessment-list');
+  list.innerHTML = '';
+  ASSESSMENT_ITEMS.forEach(function (text, idx) {
+    var checked = state.assessmentChecks.indexOf(idx) !== -1;
+    var row = document.createElement('label');
+    row.className = 'flex items-start gap-3 p-3 rounded-xl cursor-pointer text-sm ' + (checked ? 'tint-butter' : 'surface-soft');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = checked;
+    cb.className = 'mt-1 accent-[var(--cute-peach)]';
+    cb.onchange = function () {
+      var pos = state.assessmentChecks.indexOf(idx);
+      if (cb.checked && pos === -1) state.assessmentChecks.push(idx);
+      if (!cb.checked && pos !== -1) state.assessmentChecks.splice(pos, 1);
+      saveState();
+      renderAssessment();
+    };
+    var span = document.createElement('span');
+    span.textContent = text;
+    row.appendChild(cb);
+    row.appendChild(span);
+    list.appendChild(row);
+  });
+
+  var count = state.assessmentChecks.length;
+  var res = document.getElementById('assessment-result');
+  if (count === 0) {
+    res.className = 'rounded-2xl tint-mint p-4 text-sm';
+    res.innerHTML = '<strong>目前状态：</strong>很适合用这本28天抱抱手账慢慢练习，互相多一点耐心和边界就会越来越好。';
+  } else if (count <= 2 && state.assessmentChecks.indexOf(2) === -1 && state.assessmentChecks.indexOf(5) === -1) {
+    res.className = 'rounded-2xl tint-butter p-4 text-sm';
+    res.innerHTML = '<strong>中度波动提醒：</strong>请严格执行“信息断食 + 23点宵禁 + 20分钟小沙漏”。如果两周后依然很难稳住，不妨一起考虑预约一次心理咨询帮忙。';
+  } else {
+    res.className = 'rounded-2xl tint-peach p-4 text-sm space-y-1.5';
+    res.innerHTML = '<div><strong>建议请专业老师来帮一把：</strong>当强迫画面、查手机或熬夜崩溃已经影响生活和健康边界时，单靠女朋友哄是扛不住的。</div>' +
+      '<div class="text-xs text-[var(--muted-foreground)]">推荐方向：他可以找擅长 <strong>CBT / ERP（认知行为与强迫反刍处理）</strong> 的心理咨询师，或者两人一起做 <strong>EFT 伴侣咨询</strong>——把这当成“请专业教练帮忙少流眼泪”，不是感情失败哦。</div>';
+  }
+}
+
+function copyTextById(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var txt = el.textContent.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { showToast('已复制好啦，可以粘贴发给对方'); }).catch(function () { fallbackCopy(txt); });
+  } else {
+    fallbackCopy(txt);
+  }
+}
+
+function fallbackCopy(txt) {
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('已复制好啦'); } catch (e) { showToast('请长按选中文本复制'); }
+  document.body.removeChild(ta);
+}
+
+function toggleBackupDrawer() {
+  var drawer = document.getElementById('backup-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('hidden');
+}
+
+function copyRestoreCode() {
+  try {
+    var json = JSON.stringify(state);
+    var b64 = btoa(unescape(encodeURIComponent(json)));
+    var code = 'HUG1:' + b64;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { showToast('恢复码已复制，妥善存好就能随时还原'); }).catch(function () { fallbackCopy(code); });
+    } else {
+      fallbackCopy(code);
+    }
+  } catch (e) {
+    showToast('生成恢复码失败，请试试下载HTML');
+  }
+}
+
+function importRestoreCode() {
+  var input = document.getElementById('restore-input');
+  if (!input) return;
+  var raw = (input.value || '').trim();
+  if (!raw) { showToast('请先粘贴 HUG1:... 恢复码'); return; }
+  try {
+    var jsonStr = raw;
+    if (raw.indexOf('HUG1:') === 0) {
+      jsonStr = decodeURIComponent(escape(atob(raw.slice(5).trim())));
+    }
+    var parsed = JSON.parse(jsonStr);
+    if (!parsed || typeof parsed !== 'object' || !parsed.daysData) throw new Error('bad');
+    state = Object.assign(state, parsed);
+    saveState();
+    applySkin(state.skin || 'auto');
+    renderPlanView();
+    renderSosScenarios();
+    renderChoices();
+    renderPartnerGuide();
+    switchTab(state.activeTab || 'plan');
+    input.value = '';
+    showToast('所有印章和悄悄话都恢复成功啦！');
+  } catch (e) {
+    showToast('恢复码格式不对，请检查有没有多删少贴字符');
+  }
+}
+
+function downloadSelfContainedHTML() {
+  try {
+    saveState();
+    var safeJson = JSON.stringify(state).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+    var styleText = document.getElementById('base-style').textContent;
+    var scriptText = document.getElementById('main-app-script').textContent;
+    var doneCount = 0;
+    for (var d = 1; d <= 28; d++) {
+      if (getDayRecord(d).done) doneCount++;
+    }
+    var docHtml = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n' +
+      '  <meta charset="UTF-8" />\n' +
+      '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n' +
+      '  <meta name="robots" content="noindex, nofollow" />\n' +
+      '  <title>抱抱能量手账 · 28天安全感小计划</title>\n' +
+      '  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"><' + '/script>\n' +
+      '  <style id="base-style">' + styleText + '<' + '/style>\n' +
+      '</head>\n' +
+      '<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">\n' +
+      PRISTINE_APP_HTML + '\n' +
+      '<script id="embedded-state">window.__SAVED_STATE__=' + safeJson + ';<' + '/script>\n' +
+      '<script id="main-app-script">' + scriptText + '<' + '/script>\n' +
+      '</body>\n</html>';
+
+    var blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '抱抱能量手账_已集齐' + doneCount + '天.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    showToast('已开始下载含当前印章的HTML，打开新文件就不会丢啦');
+  } catch (e) {
+    showToast('当前环境限制下载，请点「复制恢复码」保存');
+  }
+}
+
+function exportProgress() {
+  var lines = ['【抱抱能量手账 · 28天进度记录】'];
+  var doneCount = 0;
+  for (var d = 1; d <= 28; d++) {
+    var rec = getDayRecord(d);
+    if (rec.done || rec.note) {
+      if (rec.done) doneCount++;
+      lines.push('Day ' + d + ' (' + DAYS[d - 1].title + ') | ' + (rec.done ? '已盖章' : '未盖章') + ' | 安稳度:' + (rec.mood || '-') + '/5' + (rec.note ? ' | 悄悄话: ' + rec.note : ''));
+    }
+  }
+  lines.splice(1, 0, '已集齐印章：' + doneCount + ' / 28 枚');
+  var summary = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(summary).then(function () { showToast('手账进度已复制到剪贴板'); }).catch(function () { fallbackCopy(summary); });
+  } else {
+    fallbackCopy(summary);
+  }
+}
+
+function resetAllProgress() {
+  if (!confirm('确定要清空手账里的所有印章和悄悄话吗？')) return;
+  state.daysData = {};
+  state.assessmentChecks = [];
+  state.selectedDay = 1;
+  state.selectedPhase = 1;
+  saveState();
+  renderPlanView();
+  renderAssessment();
+  renderMoodChart();
+  showToast('已清空，随时可以重新出发');
+}
+
+// Init
+loadState();
+updateStorageStatus();
+applySkin(state.skin || 'auto');
+renderPlanView();
+renderSosScenarios();
+renderChoices();
+renderPartnerGuide();
+var hashTab = (window.location.hash || '').replace('#', '');
+var initialTab = ['plan', 'sos', 'choices', 'partner', 'review'].indexOf(hashTab) !== -1 ? hashTab : (state.activeTab || 'plan');
+switchTab(initialTab);
+window.addEventListener('themechange', function () {
+  applySkin(state.skin || 'auto');
+  if (state.activeTab === 'review') renderMoodChart();
+});
+</script>
+</body>
+</html>
