@@ -851,7 +851,14 @@ var MOOD_META = [
 
 var STORAGE_KEY = 'lof_cozy_hug_journal_28d_v2';
 var LEGACY_KEY = 'lof_relationship_security_28day_v1';
+var IDB_NAME = 'HugJournalDB';
+var IDB_STORE = 'journal';
+var IDB_KEY = 'main';
 var canLocalStorage = false;
+var canIndexedDB = false;
+var idbHandle = null;
+var idbTimer = null;
+
 try {
   localStorage.setItem('__hug_probe__', '1');
   canLocalStorage = localStorage.getItem('__hug_probe__') === '1';
@@ -885,6 +892,13 @@ function parseCandidate(raw) {
   return null;
 }
 
+function persistSyncBackups(serialized) {
+  if (canLocalStorage) {
+    try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+  }
+  try { window.name = 'HUG_STATE:' + serialized; } catch (e) {}
+}
+
 function loadState() {
   var candidates = [];
   if (window.__SAVED_STATE__ && typeof window.__SAVED_STATE__ === 'object') {
@@ -911,29 +925,94 @@ function loadState() {
   }
 }
 
-function saveState() {
+function writeIdbSnapshot(snapshotObj) {
+  if (!idbHandle) return;
+  try {
+    var tx = idbHandle.transaction(IDB_STORE, 'readwrite');
+    var store = tx.objectStore(IDB_STORE);
+    store.put({ id: IDB_KEY, payload: JSON.parse(JSON.stringify(snapshotObj)) });
+  } catch (e) {}
+}
+
+function saveState(immediate) {
   state.updatedAt = Date.now();
   var serialized = JSON.stringify(state);
-  if (canLocalStorage) {
-    try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+  persistSyncBackups(serialized);
+  if (idbHandle) {
+    clearTimeout(idbTimer);
+    if (immediate) {
+      idbTimer = null;
+      writeIdbSnapshot(state);
+    } else {
+      idbTimer = setTimeout(function () {
+        idbTimer = null;
+        writeIdbSnapshot(state);
+      }, 120);
+    }
   }
-  try { window.name = 'HUG_STATE:' + serialized; } catch (e) {}
   updateStorageStatus();
+}
+
+function initIndexedDB() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(function () {});
+    }
+    if (!window.indexedDB) return;
+    var req = window.indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = function (ev) {
+      var db = ev.target.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = function (ev) {
+      idbHandle = ev.target.result;
+      canIndexedDB = true;
+      try {
+        var tx = idbHandle.transaction(IDB_STORE, 'readonly');
+        var getReq = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        getReq.onsuccess = function () {
+          var rec = getReq.result && getReq.result.payload;
+          if (rec && typeof rec === 'object' && (rec.updatedAt || 0) > (state.updatedAt || 0)) {
+            state = Object.assign(state, rec);
+            persistSyncBackups(JSON.stringify(state));
+            renderAllViews(true);
+          } else if ((state.updatedAt || 0) > (rec ? (rec.updatedAt || 0) : 0)) {
+            writeIdbSnapshot(state);
+          }
+          updateStorageStatus();
+        };
+        getReq.onerror = function () { updateStorageStatus(); };
+      } catch (e) { updateStorageStatus(); }
+    };
+    req.onerror = function () { canIndexedDB = false; updateStorageStatus(); };
+  } catch (e) {
+    canIndexedDB = false;
+  }
 }
 
 function updateStorageStatus() {
   var el = document.getElementById('storage-status');
   var desc = document.getElementById('backup-drawer-desc');
   var hasEmbedded = !!(window.__SAVED_STATE__ && window.__SAVED_STATE__.updatedAt);
-  if (canLocalStorage) {
+  var suffix = hasEmbedded ? '（且已含文件内存档）' : '';
+  if (canIndexedDB && canLocalStorage) {
     if (el) {
-      el.textContent = '自动保存中：同一浏览器刷新/重开都会保留印章' + (hasEmbedded ? '（且已含文件内存档）' : '');
+      el.textContent = '双重本地数据库保存中（IndexedDB + localStorage）：刷新/重开都会保留印章' + suffix;
       el.className = 'text-xs text-[var(--success)] pt-0.5';
     }
-    if (desc) desc.textContent = '当前浏览器支持本地自动保存，同设备刷新不丢；换手机、换浏览器或发给对方前建议下载新文件或复制恢复码。';
+    if (desc) desc.textContent = '已启用 IndexedDB + localStorage 双重本地存储，同设备浏览器刷新和关闭重开都不会丢；换设备前可下载文件或复制恢复码。';
+  } else if (canIndexedDB || canLocalStorage) {
+    var engine = canIndexedDB ? 'IndexedDB' : 'localStorage';
+    if (el) {
+      el.textContent = engine + ' 本地自动保存中：同一浏览器刷新/重开都会保留印章' + suffix;
+      el.className = 'text-xs text-[var(--success)] pt-0.5';
+    }
+    if (desc) desc.textContent = '当前浏览器支持 ' + engine + ' 自动保存，同设备刷新不丢；换手机、换浏览器或发给对方前建议下载新文件或复制恢复码。';
   } else {
     if (el) {
-      el.textContent = '提示：当前预览窗禁用了本地缓存，关闭后印章会重置 · 请点「保存 / 备份进度」下载含印章的新HTML或复制恢复码';
+      el.textContent = '提示：当前预览窗禁用了本地存储，关闭后印章会重置 · 请点「保存 / 备份进度」下载含印章的新HTML或复制恢复码';
       el.className = 'text-xs font-medium text-[var(--warning)] pt-0.5';
     }
     if (desc) desc.textContent = '当前打开方式（如沙盒预览窗或微信内置页）限制了本地存储，建议用以下两种方法把印章永久存下来：';
@@ -1068,9 +1147,9 @@ function cycleSkin() {
   if (state.activeTab === 'review') renderMoodChart();
 }
 
-function switchTab(tab) {
+function switchTab(tab, skipSave) {
   state.activeTab = tab;
-  saveState();
+  if (!skipSave) saveState();
   document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
   var target = document.getElementById('panel-' + tab);
   if (target) target.classList.remove('hidden');
@@ -1284,7 +1363,7 @@ function toggleCurrentDayDone(ev) {
   cur.done = !cur.done;
   if (cur.done && (!cur.mood || cur.mood === 0)) cur.mood = 3;
   state.daysData[String(state.selectedDay)] = cur;
-  saveState();
+  saveState(true);
   renderPlanView();
   if (cur.done) {
     spawnHeartBurst(ev);
@@ -1762,7 +1841,7 @@ function importRestoreCode() {
     var parsed = JSON.parse(jsonStr);
     if (!parsed || typeof parsed !== 'object' || !parsed.daysData) throw new Error('bad');
     state = Object.assign(state, parsed);
-    saveState();
+    saveState(true);
     applySkin(state.skin || 'auto');
     renderPlanView();
     renderSosScenarios();
@@ -1840,24 +1919,36 @@ function resetAllProgress() {
   state.assessmentChecks = [];
   state.selectedDay = 1;
   state.selectedPhase = 1;
-  saveState();
+  saveState(true);
   renderPlanView();
   renderAssessment();
   renderMoodChart();
   showToast('已清空，随时可以重新出发');
 }
 
+function renderAllViews(isBoot) {
+  updateStorageStatus();
+  applySkin(state.skin || 'auto');
+  renderPlanView();
+  renderSosScenarios();
+  renderChoices();
+  renderPartnerGuide();
+  var hashTab = isBoot ? (window.location.hash || '').replace('#', '') : '';
+  var targetTab = ['plan', 'sos', 'choices', 'partner', 'review'].indexOf(hashTab) !== -1 ? hashTab : (state.activeTab || 'plan');
+  switchTab(targetTab, true);
+}
+
 // Init
 loadState();
-updateStorageStatus();
-applySkin(state.skin || 'auto');
-renderPlanView();
-renderSosScenarios();
-renderChoices();
-renderPartnerGuide();
-var hashTab = (window.location.hash || '').replace('#', '');
-var initialTab = ['plan', 'sos', 'choices', 'partner', 'review'].indexOf(hashTab) !== -1 ? hashTab : (state.activeTab || 'plan');
-switchTab(initialTab);
+renderAllViews(true);
+initIndexedDB();
+window.addEventListener('pagehide', function () {
+  if (idbTimer && idbHandle) {
+    clearTimeout(idbTimer);
+    idbTimer = null;
+    writeIdbSnapshot(state);
+  }
+});
 window.addEventListener('themechange', function () {
   applySkin(state.skin || 'auto');
   if (state.activeTab === 'review') renderMoodChart();
